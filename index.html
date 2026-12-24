@@ -233,6 +233,11 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
   .avatar { min-height:150px; }
 }
 
+
+.job-strip { flex:0 0 auto; text-align:center; background:rgba(240,192,64,.13); border:1px solid rgba(240,192,64,.42); color:#ffe082; border-radius:12px; padding:7px 9px; margin:5px 0 2px; font-size:.78rem; line-height:1.3; }
+.job-strip b { color:#fff; text-transform:uppercase; letter-spacing:.7px; }
+.fit { display:inline-block; border-radius:999px; padding:2px 8px; margin-left:6px; background:#111; color:#f0c040; }
+@media (min-width:900px){ .job-strip{font-size:.9rem;padding:9px 12px;} }
 </style>
 </head>
 <body>
@@ -241,6 +246,7 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
     <div class="logo">ROOF<span>N</span></div>
     <div class="tagline">8 Guys · 2 Trucks · 1 Roof</div>
   </header>
+  <div class="job-strip" id="job-strip"></div>
   <div class="layout">
     <aside class="panel" id="crew-panel"></aside>
     <main id="center">
@@ -250,7 +256,7 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
     <div><span class="label">SQ FT/DAY</span><span class="value" id="hud-squares">—</span></div>
     <div><span class="label">RELIABILITY</span><span class="value" id="hud-rel">—</span></div>
     <div><span class="label">DRAMA</span><span class="value" id="hud-drama">—</span></div>
-    <div><span class="label">SEAM</span><span class="value" id="hud-seam">—</span></div>
+    <div><span class="label" id="hud-seam-label">LAP/SEAM</span><span class="value" id="hud-seam">—</span></div>
   </div>
   <div class="card-container" id="card-container"></div>
   <div class="controls" id="controls">
@@ -297,31 +303,31 @@ const AVATARS = {
   bigmike: "👷", tony: "🔥", ray: "👴", danny: "📱",
   newguy: "🆕", eddie: "😐", carl: "🤠", juan: "🤫",
   pete: "🍻", legend: "👑",
-  marcus:"🧢", sal:"🔧", buck:"🦌", ivan:"❄️", trey:"🎧", hoss:"🐂", vince:"🕶️", oscar:"🌮", chip:"💼", willie:"🎸", boss:"👔", safety:"🦺", estimator:"📐", cousin:"🛻"
+  marcus:"🧢", sal:"🔧", buck:"🦌", ivan:"❄️", trey:"🎧", hoss:"🐂", vince:"🕶️", oscar:"🌮", chip:"💼", willie:"🎸", boss:"👔", safety:"🦺", estimator:"📐", cousin:"🛻", kettle:"🛢️", tile:"🏺", torch:"🔥", metal:"✂️", coating:"🎨", crane:"🏗️"
 };
 const COLORS = {
   bigmike: "#5d4037", tony: "#d32f2f", ray: "#616161", danny: "#1976d2",
   newguy: "#388e3c", eddie: "#455a64", carl: "#f57c00", juan: "#00796b",
   pete: "#7b1fa2", legend: "#fbc02d",
-  marcus:"#1565c0", sal:"#6a1b9a", buck:"#4e342e", ivan:"#0277bd", trey:"#ad1457", hoss:"#bf360c", vince:"#212121", oscar:"#2e7d32", chip:"#283593", willie:"#ef6c00", boss:"#37474f", safety:"#f9a825", estimator:"#00838f", cousin:"#795548"
+  marcus:"#1565c0", sal:"#6a1b9a", buck:"#4e342e", ivan:"#0277bd", trey:"#ad1457", hoss:"#bf360c", vince:"#212121", oscar:"#2e7d32", chip:"#283593", willie:"#ef6c00", boss:"#37474f", safety:"#f9a825", estimator:"#00838f", cousin:"#795548", kettle:"#e65100", tile:"#bf360c", torch:"#c62828", metal:"#1565c0", coating:"#00838f", crane:"#f9a825"
 };
 
-const PORTRAITS = {"bigmike": "img/bigmike.webp", "tony": "img/tony.webp", "ray": "img/ray.webp", "danny": "img/danny.webp", "newguy": "img/newguy.webp", "eddie": "img/eddie.webp", "carl": "img/carl.webp", "juan": "img/juan.webp", "pete": "img/pete.webp", "legend": "img/legend.webp", "marcus": "img/marcus.webp", "sal": "img/sal.webp", "buck": "img/buck.webp", "ivan": "img/ivan.webp", "trey": "img/trey.webp", "hoss": "img/hoss.webp", "vince": "img/vince.webp", "oscar": "img/oscar.webp", "chip": "img/chip.webp", "willie": "img/willie.webp", "boss": "img/boss.webp", "safety": "img/safety.webp", "estimator": "img/estimator.webp", "cousin": "img/cousin.webp"};
+const PORTRAITS = {"bigmike": "img/bigmike.webp", "tony": "img/tony.webp", "ray": "img/ray.webp", "danny": "img/danny.webp", "newguy": "img/newguy.webp", "eddie": "img/eddie.webp", "carl": "img/carl.webp", "juan": "img/juan.webp", "pete": "img/pete.webp", "legend": "img/legend.webp", "marcus": "img/marcus.webp", "sal": "img/sal.webp", "buck": "img/buck.webp", "ivan": "img/ivan.webp", "trey": "img/trey.webp", "hoss": "img/hoss.webp", "vince": "img/vince.webp", "oscar": "img/oscar.webp", "chip": "img/chip.webp", "willie": "img/willie.webp", "boss": "img/boss.webp", "safety": "img/safety.webp", "estimator": "img/estimator.webp", "cousin": "img/cousin.webp", "kettle": "img/kettle.webp", "tile": "img/tile.webp", "torch": "img/torch.webp", "metal": "img/metal.webp", "coating": "img/coating.webp", "crane": "img/crane.webp"};
 const CORE = [
   { id:"bigmike", name:"Big Mike", age:42, pos:"Foreman", wage:450, squares:18400, drinkKind:"Whisky", drinkVal:8200, child:"Paid", rel:9, tools:"Own, plus extras", seam:8, speed:6, drama:6, license:"Valid", ability:"Crew listens to him.", weakness:"Expensive, slow in heat.", daily:220 , line:"Crew listens to me. You better listen too.", backstory:"Ran crews for 18 years. Wife runs the books. Still shows up at 4:45."},
-  { id:"tony", name:"Tattoo Tony", age:31, pos:"Welder", wage:380, squares:11900, drinkKind:"Beers", drinkVal:9800, child:"Garnished", rel:7, tools:"Own welder", seam:10, speed:9, drama:8, license:"Don't ask", ability:"Best seams alive.", weakness:"Parking lot drama risk.", daily:300 , line:"Best seams alive. Don't ask about the truck.", backstory:"Two baby mamas, one good welder. Garnishment keeps him honest."},
+  { id:"tony", name:"Tattoo Tony", age:31, pos:"Hot-Air Welder", wage:380, squares:11900, drinkKind:"Beers", drinkVal:9800, child:"Garnished", rel:7, tools:"Own hot-air welder", seam:10, speed:9, drama:8, license:"Don't ask", ability:"Best hot-air seams alive.", weakness:"Parking lot drama risk.", daily:300 , line:"Best hot-air seams alive. Don't ask about the truck.", backstory:"Two baby mamas, one good hot-air welder. Garnishment keeps him honest."},
   { id:"ray", name:"Old Ray", age:58, pos:"Detail Man", wage:320, squares:24000, drinkKind:"Quit", drinkVal:0, child:"Done", rel:10, tools:"Own, from 1999", seam:10, speed:5, drama:1, license:"Valid", ability:"Saves every curb, drain, and corner.", weakness:"Knees shot, can't run field sheet.", daily:180 , line:"I'll save the corners. Knees permitting.", backstory:"Been on commercial decks since the nineties. Knees are shot but the details aren't."},
   { id:"danny", name:"Little Danny", age:23, pos:"Labor / Fast Hands", wage:220, squares:2300, drinkKind:"Beers", drinkVal:4500, child:"None yet", rel:5, tools:"Borrows yours", seam:6, speed:10, drama:5, license:"Suspended", ability:"Fastest tear-off alive.", weakness:"Quits by lunch if hot / no ride.", daily:200 , line:"I need a ride or I'm gone by lunch.", backstory:"Fast hands, no car, phone always out. Reliable only if someone picks him up."},
   { id:"newguy", name:"New Guy", age:19, pos:"Rookie", wage:160, squares:0, drinkKind:"Near Misses", drinkVal:2, child:"None", rel:6, tools:"None", seam:5, speed:6, drama:2, license:"Valid, mom's car", ability:"Cheap, eager, might be a star.", weakness:"Might fall off, might be useless. Pure gamble.", daily:50, isRookie:true , line:"I'll do whatever. Just tell me where to stand.", backstory:"Just got the hard hat. Mom drops him off. Could be anything."},
   { id:"eddie", name:"Steady Eddie", age:36, pos:"All-Around", wage:300, squares:9700, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"Own", seam:7, speed:7, drama:1, license:"Valid", ability:"Shows up, does everything decent, no surprises.", weakness:"No star skill, boring pick that wins jobs.", daily:230 , line:"I'll be there. No surprises.", backstory:"Never late, never loud, never the guy they talk about. Jobs get done."},
   { id:"carl", name:"Cowboy Carl", age:39, pos:"Speed Demon", wage:340, squares:13500, drinkKind:"Whisky", drinkVal:6400, child:"Behind", rel:6, tools:"Own, beat up", seam:5, speed:10, drama:7, license:"Valid, barely", ability:"Lays field sheet faster than anyone.", weakness:"Leaks. Every leak is Carl.", daily:300 , line:"I lay sheet faster than anyone. Leaks are your problem.", backstory:"Fastest sheet in the metro. Also the reason for half the callbacks."},
-  { id:"juan", name:"Quiet Juan", age:34, pos:"Welder / Detail", wage:360, squares:10800, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"Own, immaculate", seam:9, speed:7, drama:1, license:"Valid", ability:"Moneyball steal — elite seams, no drama, underpriced.", weakness:"Won't lead, won't train new guys.", daily:280 , line:"I don't talk. I weld.", backstory:"Doesn't drink, doesn't talk, doesn't miss. Tools stay cleaner than the roof."},
+  { id:"juan", name:"Quiet Juan", age:34, pos:"Hot-Air Welder / Detail", wage:360, squares:10800, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"Own, immaculate", seam:9, speed:7, drama:1, license:"Valid", ability:"Moneyball steal — elite hot-air seams, no drama, underpriced.", weakness:"Won't lead, won't train new guys.", daily:280 , line:"I don't talk. I hot-air weld.", backstory:"Doesn't drink, doesn't talk, doesn't miss. Tools stay cleaner than the roof."},
   { id:"pete", name:"Party Pete", age:27, pos:"Morale / Risk", wage:240, squares:5600, drinkKind:"Beers", drinkVal:14900, child:"Behind", rel:4, tools:"Lost yours", seam:7, speed:8, drama:8, license:"Suspended", ability:"Crew loves him, energy up.", weakness:"Monday no-show, hungover seams.", daily:190 , line:"Crew loves me. Mondays are rough.", backstory:"Keeps the crew laughing until Monday. Then he doesn't show."},
   { id:"legend", name:"The Legend", age:51, pos:"Closer", wage:500, squares:21000, drinkKind:"Whisky", drinkVal:4100, child:"Paid, plus grandkids", rel:8, tools:"Own truck, own crew if needed", seam:9, speed:6, drama:4, license:"Valid", ability:"Can run the whole job if you disappear.", weakness:"Blows your budget, wants your job.", daily:240 , line:"I can run this whole job. If the money's right.", backstory:"Ran his own crew for a decade. Now he just wants the good jobs and the money."}
-  ,{ id:"marcus", name:"Marcus", age:29, pos:"Welder", wage:350, squares:8600, drinkKind:"Beers", drinkVal:2100, child:"Paid", rel:9, tools:"Own", seam:8, speed:8, drama:2, license:"Valid", ability:"Fast seams, no drama. Quiet value.", weakness:"Won't run a crew.", daily:270, line:"I weld, I go home.", backstory:"Church on Sunday, roof Monday. Boring in the best way."},
-  { id:"sal", name:"Sal the Fixer", age:47, pos:"Repair / Detail", wage:330, squares:15200, drinkKind:"Whisky", drinkVal:3900, child:"Paid", rel:8, tools:"Own, every patch kit", seam:9, speed:5, drama:3, license:"Valid", ability:"Fixes Carl's leaks.", weakness:"Slow on field sheet.", daily:170, line:"Who welded this? Never mind, I'll fix it.", backstory:"Callback king. If it leaks, Sal already knows why."},
-  { id:"buck", name:"Buck", age:44, pos:"Tear-Off", wage:280, squares:9800, drinkKind:"Beers", drinkVal:7200, child:"Behind", rel:7, tools:"Own saw", seam:4, speed:9, drama:5, license:"Valid", ability:"Tear-off animal.", weakness:"Do not let him weld.", daily:260, line:"I tear it off. Somebody else puts it back.", backstory:"Strong as an ox, seams like a screen door."},
-  { id:"ivan", name:"Ivan", age:38, pos:"Welder", wage:390, squares:12400, drinkKind:"Vodka", drinkVal:1800, child:"Paid", rel:10, tools:"Own, immaculate", seam:10, speed:7, drama:1, license:"Valid", ability:"Perfect seams, every time.", weakness:"Expensive, zero small talk.", daily:290, line:"Seam is good. Next.", backstory:"Trained overseas. Measures twice, welds once."},
+  ,{ id:"marcus", name:"Marcus", age:29, pos:"Hot-Air Welder", wage:350, squares:8600, drinkKind:"Beers", drinkVal:2100, child:"Paid", rel:9, tools:"Own", seam:8, speed:8, drama:2, license:"Valid", ability:"Fast hot-air seams, no drama. Quiet value.", weakness:"Won't run a crew.", daily:270, line:"I hot-air weld, I go home.", backstory:"Church on Sunday, roof Monday. Boring in the best way."},
+  { id:"sal", name:"Sal the Fixer", age:47, pos:"Repair / Detail", wage:330, squares:15200, drinkKind:"Whisky", drinkVal:3900, child:"Paid", rel:8, tools:"Own, every patch kit", seam:9, speed:5, drama:3, license:"Valid", ability:"Fixes Carl's leaks.", weakness:"Slow on field sheet.", daily:170, line:"Who hot-air welded this? Never mind, I'll fix it.", backstory:"Callback king. If it leaks, Sal already knows why."},
+  { id:"buck", name:"Buck", age:44, pos:"Tear-Off", wage:280, squares:9800, drinkKind:"Beers", drinkVal:7200, child:"Behind", rel:7, tools:"Own saw", seam:4, speed:9, drama:5, license:"Valid", ability:"Tear-off animal.", weakness:"Do not let him hot-air weld.", daily:260, line:"I tear it off. Somebody else puts it back.", backstory:"Strong as an ox, seams like a screen door."},
+  { id:"ivan", name:"Ivan", age:38, pos:"Hot-Air Welder", wage:390, squares:12400, drinkKind:"Vodka", drinkVal:1800, child:"Paid", rel:10, tools:"Own, immaculate", seam:10, speed:7, drama:1, license:"Valid", ability:"Perfect hot-air seams, every time.", weakness:"Expensive, zero small talk.", daily:290, line:"Hot-air seam is good. Next.", backstory:"Trained overseas. Measures twice, hot-air welds once."},
   { id:"trey", name:"Trey", age:25, pos:"Labor", wage:200, squares:3100, drinkKind:"Beers", drinkVal:5600, child:"None yet", rel:6, tools:"Borrows yours", seam:6, speed:9, drama:6, license:"Valid", ability:"Cheap speed, good energy.", weakness:"Earbuds in, instructions out.", daily:180, line:"What? Yeah I got it.", backstory:"Fast, distracted, surprisingly strong."},
   { id:"hoss", name:"Hoss", age:40, pos:"Loader / Muscle", wage:260, squares:7400, drinkKind:"Beers", drinkVal:8900, child:"Garnished", rel:8, tools:"Own gloves", seam:5, speed:7, drama:4, license:"Valid", ability:"Carries what two men carry.", weakness:"Not a detail guy.", daily:200, line:"Where you want it?", backstory:"Forklift with a heartbeat."},
   { id:"vince", name:"Vince", age:35, pos:"Foreman (Wannabe)", wage:420, squares:9100, drinkKind:"Whisky", drinkVal:5100, child:"Behind", rel:7, tools:"Own truck", seam:7, speed:6, drama:9, license:"Valid", ability:"Talks like a boss.", weakness:"Ego, crew tunes him out.", daily:120, line:"Back when I ran my own crew...", backstory:"Legend energy, half the production."},
@@ -330,8 +336,14 @@ const CORE = [
   { id:"willie", name:"Willie", age:52, pos:"Old Hand", wage:290, squares:19800, drinkKind:"Beers", drinkVal:10200, child:"Done", rel:8, tools:"Own, from 1999", seam:8, speed:5, drama:2, license:"Valid", ability:"Mentor, steady detail.", weakness:"Slow, heat gets him.", daily:170, line:"1999. Same roof, different building.", backstory:"Ray's generation. Teaches rookies right."}
   ,{ id:"boss", name:"Your Former Boss", age:55, pos:"Ex-Employer / Now Applying", wage:600, squares:4000, drinkKind:"Espresso Martinis", drinkVal:2800, child:"Alimony: Paid", rel:6, tools:"A clipboard", seam:3, speed:3, drama:10, license:"Valid, leased BMW", ability:"Knows where every dollar went. His.", weakness:"Will try to rehire YOU by Friday.", daily:40, line:"I taught you everything you know.", backstory:"Fired you, lost the company, now needs a job. Awkward."},
   { id:"safety", name:"Safety Steve", age:46, pos:"Safety / Former Employer Hall Monitor", wage:340, squares:6000, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"300 cones, laminated rules", seam:6, speed:4, drama:6, license:"Valid", ability:"Nobody falls. Nobody bleeds. Nobody works fast.", weakness:"Stops the job for a missing glove.", daily:60, line:"We need a toolbox talk about the toolbox talk.", backstory:"Former employer sent him to slow you down. It worked."},
-  { id:"estimator", name:"The Estimator", age:41, pos:"Former Employer / Numbers Guy", wage:380, squares:900, drinkKind:"Craft Beers", drinkVal:1900, child:"Paid", rel:8, tools:"Drone, spreadsheet", seam:2, speed:2, drama:5, license:"Valid", ability:"Bid the job 30% light. Again.", weakness:"Has never held a welder.", daily:30, line:"Squares are squares. How hard can it be?", backstory:"Underbid every job you ever ran. Now he wants field experience."},
+  { id:"estimator", name:"The Estimator", age:41, pos:"Former Employer / Numbers Guy", wage:380, squares:900, drinkKind:"Craft Beers", drinkVal:1900, child:"Paid", rel:8, tools:"Drone, spreadsheet", seam:2, speed:2, drama:5, license:"Valid", ability:"Bid the job 30% light. Again.", weakness:"Has never held a hot-air welder.", daily:30, line:"Squares are squares. How hard can it be?", backstory:"Underbid every job you ever ran. Now he wants field experience."},
   { id:"cousin", name:"Boss's Cousin", age:26, pos:"Nepotism Hire", wage:320, squares:800, drinkKind:"Beers", drinkVal:6100, child:"None yet", rel:4, tools:"Brand new, still in plastic", seam:3, speed:6, drama:9, license:"Suspended", ability:"Untouchable. For now.", weakness:"Reports everything to the family group chat.", daily:80, line:"My cousin said I don't have to do tear-off.", backstory:"Former employer made you train him. He trained you in patience."}
+  ,{ id:"kettle", name:"Kettle Kenny", age:49, pos:"Hot Roofer / BUR Kettle Man", wage:390, squares:16800, drinkKind:"Beers", drinkVal:7600, child:"Paid", rel:8, tools:"Kettle, mop, gravel spreader", seam:8, speed:7, drama:5, license:"Valid", ability:"Runs hot asphalt and BUR plies like a diner cook.", weakness:"Smells like a highway. Single-ply guys fear him.", daily:260, line:"Kettle's hot. Keep up or get out of the mop path.", backstory:"Built-up roofing lifer. Asphalt in his boots, timing in his bones."},
+  { id:"tile", name:"Tile Rafael", age:37, pos:"Tile Roofer", wage:360, squares:9400, drinkKind:"None", drinkVal:0, child:"Paid", rel:9, tools:"Tile saw, battens, foam kits", seam:8, speed:6, drama:2, license:"Valid", ability:"Tile layout, underlayment, flashing — clean and patient.", weakness:"Hates flat roofs. Breaks tile if rushed.", daily:215, line:"Tile tells you where it wants to go. Listen.", backstory:"Steep-slope specialist who wandered into commercial work and stayed useful."},
+  { id:"torch", name:"Torch Tommy", age:34, pos:"Modified Bitumen Torch Roofer", wage:350, squares:10200, drinkKind:"Beers", drinkVal:6100, child:"Garnished", rel:7, tools:"Torch, propane, fire extinguisher", seam:8, speed:8, drama:6, license:"Valid", ability:"Torch-down laps fast, knows mod-bit details.", weakness:"Eyebrows are optional. Needs fire watch.", daily:270, line:"Blue flame, clean lap, no drama. Usually.", backstory:"Mod-bit specialist. Safety Steve follows him with a cone and a prayer."},
+  { id:"metal", name:"Sheet-Metal Sam", age:41, pos:"Metal Panel / Flashing", wage:370, squares:8900, drinkKind:"None", drinkVal:0, child:"Paid", rel:9, tools:"Snips, brake, seamers", seam:9, speed:6, drama:2, license:"Valid", ability:"Panels, coping, counterflashing — measures like a machinist.", weakness:"Slow if the metal shop sent the wrong profile.", daily:240, line:"Flashing is where roofs confess.", backstory:"Roofing-adjacent metal man. Every curb looks better after Sam touches it."},
+  { id:"coating", name:"Coating Carla", age:36, pos:"Coating / Restoration", wage:340, squares:8100, drinkKind:"None", drinkVal:0, child:"Paid", rel:9, tools:"Spray rig, rollers, moisture meter", seam:7, speed:7, drama:2, license:"Valid", ability:"Prep, coating, restoration details. Finds wet insulation.", weakness:"Needs dry substrate. Rain ruins her whole personality.", daily:250, line:"Coating is not paint. Prep is the job.", backstory:"Restoration specialist who can save a roof everyone else wanted to tear off."},
+  { id:"crane", name:"Crane Curt", age:45, pos:"Crane / Material Loader", wage:420, squares:5200, drinkKind:"Coffee", drinkVal:0, child:"Paid", rel:9, tools:"Crane, straps, radio headset", seam:5, speed:5, drama:2, license:"Certified", ability:"Puts material exactly where the crew needs it.", weakness:"Expensive. Useless if nobody planned the load.", daily:150, line:"Tell me where. I'll put it there once.", backstory:"Roofing-adjacent logistics weapon. Support bottleneck fears him."}
 ];
 
 let remaining = [];
@@ -377,8 +389,9 @@ function init() {
   shuffle(remaining);
   hired = [];
   showing = null;
+  currentJob = pickJob();
   forecast = makeForecast();
-  feed = ["5:00 AM. Parking lot. Coffee is doing more work than Chip."];
+  feed = [`Today's job: ${currentJob.name}. ${currentJob.need}.`, "5:00 AM. Parking lot. Coffee is doing more work than Chip."];
   document.getElementById("overlay").style.display = "none";
   document.getElementById("event-overlay").style.display = "none";
   updateHUD();
@@ -444,10 +457,10 @@ function renderCard(c) {
     <div class="card-body">
       <div class="card-name">${c.name} <span class="wage">$${c.wage}</span></div>
       <div class="card-meta">${c.age} — ${c.pos}</div>
-      <div class="role-line">${roleLabel(c)} · Field ${skill(c,'field')} · Weld ${skill(c,'weld')} · Detail ${skill(c,'detail')} · Support ${skill(c,'support')}</div>
+      <div class="role-line">${roleLabel(c)} <span class="fit">JOB FIT ${fitGrade(c)}</span> · Field ${skill(c,'field')} · ${currentJob.capacityShort} ${skill(c,'weld')} · Detail ${skill(c,'detail')} · Support ${skill(c,'support')}</div>
       <div class="stats">
         <b>Production:</b> ${c.daily} sq ft/day · ${c.squares.toLocaleString()} career squares laid<br>
-        <b>Seam ${c.seam}/10</b> ${c.seam>=9?"(elite, no leaks)":c.seam>=7?"(solid)":c.seam>=6?"(watch him)":"(leak risk)"} · <b>Speed ${c.speed}/10</b><br>
+        <b>${currentJob.seamLabel} ${c.seam}/10</b> ${c.seam>=9?"(elite, no leaks)":c.seam>=7?"(solid)":c.seam>=6?"(watch him)":"(leak risk)"} · <b>Speed ${c.speed}/10</b><br>
         <b>Shows up:</b> ${c.rel}/10 ${c.rel>=9?"(bank on him)":c.rel>=7?"(usually)":"(coin flip)"} · <b>Drama ${c.drama}/10</b><br>
         <b>${c.drinkKind}:</b> ${c.drinkVal.toLocaleString()} career · <b>Child support:</b> ${c.child}<br>
         <b>Tools:</b> ${c.tools} · <b>License:</b> ${c.license}
@@ -538,6 +551,49 @@ function replay() {
 
 
 // ===== ROOFN V2 ENGINE =====
+
+const JOBS=[
+ {id:"single",squares:6000,lapDivisor:.5,weight:.3,name:"TPO Single-Ply",need:"Needs hot-air welders, field-sheet speed, and detail hands",seamLabel:"Hot-air seam",capacityLabel:"Hot-air seams",capacityShort:"Hot-air",fieldLabel:"Field sheet",phaseField:"Field sheet",phaseSeam:"Hot-air seams + details",specialist:"true hot-air welder",equipment:"hot-air welders",contract:39000,materials:15500},
+ {id:"bur",squares:6000,lapDivisor:.5,weight:.25,name:"Built-Up Roofing (BUR)",need:"Needs a hot roofer/kettle man, mop crew, gravel/support, and detail hands — single-ply guys are not the answer",seamLabel:"Ply lap",capacityLabel:"Hot/BUR laps",capacityShort:"BUR lap",fieldLabel:"Ply sheet / mop work",phaseField:"Hot plies / mop work",phaseSeam:"Ply laps + flood coat/details",specialist:"hot roofer / kettle man",equipment:"kettle and mop stations",contract:43500,materials:17800},
+ {id:"mod",squares:5800,lapDivisor:.48,weight:.15,name:"Modified Bitumen",need:"Needs torch hands, lap discipline, detail, and fire watch",seamLabel:"Torch lap",capacityLabel:"Torch laps",capacityShort:"Torch",fieldLabel:"Mod-bit field rolls",phaseField:"Mod-bit field rolls",phaseSeam:"Torch laps + details",specialist:"torch/mod-bit roofer",equipment:"torches",contract:40500,materials:16200},
+ {id:"tile",squares:4800,lapDivisor:.34,weight:.1,name:"Tile Roofing",need:"Needs a tile setter, underlayment/batten hands, loader, and flashing detail",seamLabel:"Tile layout/flashing",capacityLabel:"Tile layout",capacityShort:"Tile",fieldLabel:"Tile field",phaseField:"Underlayment / battens / tile field",phaseSeam:"Tile layout + flashing",specialist:"tile roofer",equipment:"tile saws and loading stations",contract:46000,materials:20500},
+ {id:"metal",squares:5400,lapDivisor:.4,weight:.1,name:"Metal Panel Roofing",need:"Needs sheet-metal/flashing hands, panel crew, fasteners, and detail",seamLabel:"Panel seam/flashing",capacityLabel:"Panel seams/flashing",capacityShort:"Metal",fieldLabel:"Panel field",phaseField:"Panel field",phaseSeam:"Panel seams + flashing",specialist:"sheet-metal/panel roofer",equipment:"seamers and metal brakes",contract:45500,materials:19800},
+ {id:"coating",squares:5400,lapDivisor:.38,weight:.1,name:"Coating / Restoration",need:"Needs prep, coating/restoration hands, moisture checks, and detail",seamLabel:"Coating detail",capacityLabel:"Coating/detail",capacityShort:"Coating",fieldLabel:"Prep / coating field",phaseField:"Prep / coating field",phaseSeam:"Coating details + seams",specialist:"coating/restoration roofer",equipment:"spray rigs and rollers",contract:36500,materials:13200}
+];
+let currentJob=JOBS[0];
+function jobSquares(){ return currentJob.squares || JOB_SQUARES; }
+function pickJob(){ let r=Math.random(); for(const j of JOBS){ if((r-=j.weight)<=0) return j; } return JOBS[0]; }
+const SPECIALTIES={
+ tony:{single:1.18,bur:.55,mod:.72,tile:.45,metal:.6,coating:.65},
+ juan:{single:1.18,bur:.58,mod:.75,tile:.48,metal:.65,coating:.7},
+ ivan:{single:1.2,bur:.52,mod:.7,tile:.42,metal:.58,coating:.62},
+ marcus:{single:1.12,bur:.62,mod:.78,tile:.5,metal:.68,coating:.72},
+ kettle:{bur:1.28,mod:.98,single:.5,tile:.4,metal:.45,coating:.72},
+ tile:{tile:1.28,metal:.78,coating:.52,single:.46,bur:.42,mod:.52},
+ torch:{mod:1.28,bur:.98,single:.64,tile:.46,metal:.56,coating:.62},
+ metal:{metal:1.28,tile:.82,single:.74,bur:.56,mod:.66,coating:.62},
+ coating:{coating:1.28,single:.8,bur:.74,mod:.72,tile:.52,metal:.66},
+ crane:{single:.96,bur:.98,mod:.96,tile:1.02,metal:.98,coating:.94},
+ carl:{single:1.06,bur:.76,mod:.82,tile:.52,metal:.62,coating:.68},
+ pete:{single:.96,bur:.78,mod:.8,tile:.55,metal:.6,coating:.7},
+ willie:{bur:1.06,mod:.96,single:.82,tile:.72,metal:.7,coating:.76},
+ sal:{single:.96,bur:.94,mod:.94,tile:.78,metal:.86,coating:.9},
+ ray:{single:.96,bur:.92,mod:.92,tile:.8,metal:.88,coating:.84}
+};
+function systemFit(c){
+ const spec=SPECIALTIES[c.id];
+ if(spec && spec[currentJob.id]!=null) return spec[currentJob.id];
+ const r=roleOf(c);
+ if(r==="foreman"||r==="allaround") return .94;
+ if(r==="detail") return .9;
+ if(r==="tearoff"||r==="loader"||r==="crane") return .94;
+ if(r==="labor") return .84;
+ if(r==="safety") return currentJob.id==="mod"||currentJob.id==="tile" ? .86 : .72;
+ if(r==="office") return .36;
+ return .78;
+}
+function fitGrade(c){ const f=systemFit(c); return f>=1.08?"A":f>=.92?"B":f>=.72?"C":"D"; }
+
 let forecast = [];
 let feed = [];
 let sim = null;
@@ -549,26 +605,27 @@ const ROLES = {
   eddie:"allaround", carl:"field", juan:"welder", pete:"field", legend:"foreman",
   marcus:"welder", sal:"detail", buck:"tearoff", ivan:"welder", trey:"labor",
   hoss:"loader", vince:"foreman", oscar:"allaround", chip:"office", willie:"detail",
-  boss:"office", safety:"safety", estimator:"office", cousin:"labor"
+  boss:"office", safety:"safety", estimator:"office", cousin:"labor", kettle:"hot", tile:"tile", torch:"torch", metal:"metal", coating:"coating", crane:"crane"
 };
-const LEADERSHIP = { bigmike:9, legend:9, eddie:7, oscar:7, ray:6, willie:6, safety:5, juan:4, marcus:4, sal:5, vince:4, boss:3, chip:2, estimator:2 };
-const ROLE_LABELS = { foreman:"Foreman", welder:"Welder", detail:"Detail", labor:"Labor", allaround:"All-Around", field:"Field Sheet", tearoff:"Tear-Off", loader:"Loader", office:"Office / Clipboard", safety:"Safety" };
+const LEADERSHIP = { bigmike:9, legend:9, eddie:7, oscar:7, ray:6, willie:6, safety:5, juan:4, marcus:4, sal:5, vince:4, boss:3, chip:2, estimator:2, kettle:6, tile:5, torch:4, metal:5, coating:6, crane:5 };
+const ROLE_LABELS = { foreman:"Foreman", welder:"Hot-Air Welder", detail:"Detail", labor:"Labor", allaround:"All-Around", field:"Field Sheet", tearoff:"Tear-Off", loader:"Loader", office:"Office / Clipboard", safety:"Safety", hot:"Hot Roofer / BUR", tile:"Tile Roofer", torch:"Torch / Mod-Bit", metal:"Metal / Flashing", coating:"Coating / Restoration", crane:"Crane / Loader" };
 
 function roleOf(c) { return ROLES[c.id] || "labor"; }
 function roleLabel(c) { return ROLE_LABELS[roleOf(c)]; }
 function capacities(c) {
   const r = roleOf(c);
   const f = {
-    field:    {field:1.18, welder:.86, detail:.62, labor:.92, allaround:1, tearoff:.72, loader:.52, foreman:.74, office:.14, safety:.24},
-    weld:     {field:.52, welder:1.28, detail:.92, labor:.42, allaround:.92, tearoff:.28, loader:.26, foreman:.62, office:.04, safety:.34},
-    detail:   {field:.34, welder:.82, detail:1.38, labor:.34, allaround:.82, tearoff:.2, loader:.18, foreman:.7, office:.05, safety:.52},
-    support:  {field:.8, welder:.62, detail:.54, labor:1.22, allaround:.92, tearoff:1.45, loader:1.55, foreman:.68, office:.1, safety:.48}
+    field:    {field:1.18, welder:.86, detail:.62, labor:.92, allaround:1, tearoff:.72, loader:.52, foreman:.74, office:.14, safety:.24, hot:.92, tile:.82, torch:.95, metal:.86, coating:.9, crane:.38},
+    weld:     {field:.52, welder:1.28, detail:.92, labor:.42, allaround:.92, tearoff:.28, loader:.26, foreman:.62, office:.04, safety:.34, hot:1.08, tile:.62, torch:1.12, metal:.78, coating:.72, crane:.22},
+    detail:   {field:.34, welder:.82, detail:1.38, labor:.34, allaround:.82, tearoff:.2, loader:.18, foreman:.7, office:.05, safety:.52, hot:.82, tile:.95, torch:.88, metal:1.12, coating:.92, crane:.3},
+    support:  {field:.8, welder:.62, detail:.54, labor:1.22, allaround:.92, tearoff:1.45, loader:1.55, foreman:.68, office:.1, safety:.48, hot:.92, tile:.78, torch:.76, metal:.68, coating:.72, crane:1.9}
   };
+  const fit=systemFit(c);
   return {
-    field: c.daily * f.field[r],
-    weld: c.daily * (c.seam / 10) * f.weld[r],
-    detail: c.daily * (c.seam / 10) * f.detail[r],
-    support: c.daily * (c.speed / 10) * f.support[r]
+    field: c.daily * f.field[r] * fit,
+    weld: c.daily * (c.seam / 10) * f.weld[r] * fit,
+    detail: c.daily * (c.seam / 10) * f.detail[r] * (.72+.28*fit),
+    support: c.daily * (c.speed / 10) * f.support[r] * (.68+.32*fit)
   };
 }
 function skill(c, kind) { return Math.round(capacities(c)[kind]); }
@@ -582,7 +639,7 @@ function metricsFor(crew) {
   const weldParts=[];
   crew.forEach(c=>{ const k=capacities(c); field+=k.field; detail+=k.detail; support+=k.support; weldParts.push(k.weld); });
   weldParts.sort((a,b)=>b-a);
-  // Only three welders are staged. Extra elite welders help, but with diminishing returns.
+  // Only three specialty stations are staged (hot-air welders, kettle/mop, torches, etc.). Extra specialists help with diminishing returns.
   const weld = weldParts.reduce((s,v,i)=>s + v * (i<3 ? 1 : .25),0);
   const leadership = n ? Math.max(...crew.map(c=>LEADERSHIP[c.id] || 3)) : 0;
   let dramaMod=0, relMod=0, chem=1;
@@ -601,7 +658,7 @@ function metricsFor(crew) {
   const leadFactor = leadership>=9 ? 1.04 : leadership>=8 ? 1.02 : leadership>=7 ? 1 : leadership>=6 ? .96 : .9;
   const normalized = {
     "Field sheet": field*1.08,
-    "Welding": weld/.5,
+    [currentJob.capacityLabel]: weld/currentJob.lapDivisor,
     "Detail work": detail/.36,
     "Material support": support/.52,
     "Raw manpower": raw*1.02
@@ -611,12 +668,14 @@ function metricsFor(crew) {
   const effective = n ? bottleneck * leadFactor * chem * .9 : 0;
   const warnings=[];
   if (n>=4 && leadership<7) warnings.push("No real foreman. Eight opinions, no direction.");
-  if (n>=4 && weld < field*.42) warnings.push("Welding bottleneck: sheet is going down faster than seams can close.");
+  if (n>=4 && weld < field*.42) warnings.push(currentJob.capacityLabel+" bottleneck: field work is outrunning lap/seam capacity.");
   if (n>=4 && detail < field*.3) warnings.push("Detail shortage: curbs, drains, and corners will pile up.");
   if (n>=4 && support < field*.44) warnings.push("Support shortage: material will not be where the crew needs it.");
   if (n>=4 && drama>6) warnings.push("Drama load is high enough to become a second job.");
   if (n>=4 && reliability<.76) warnings.push("Attendance risk: projected output assumes people exist.");
   if (pay>BUDGET) warnings.push("Payroll is over budget before burden, overtime, or callbacks.");
+  if (n>=4 && !crew.some(c=>systemFit(c)>=1.08)) warnings.push("No true "+currentJob.specialist+" on this "+currentJob.name+" job.");
+  if (currentJob.id==="bur" && crew.filter(c=>roleOf(c)==="welder").length>=3) warnings.push("Too many single-ply hot-air guys for a built-up job. Kettle does not care about their seam probe.");
   const office = crew.filter(c=>roleOf(c)==="office").length;
   if (office>=2) warnings.push(office+" clipboard-adjacent hires. The roof has noticed.");
   return {n,pay,raw,field,weld,detail,support,leadership,drama,seam,reliability,effective,limiting,warnings,dramaMod,relMod};
@@ -636,13 +695,17 @@ function meter(label,value,target,suffix="") {
   return `<div class="meter"><div class="meter-top"><span>${label}</span><b>${Math.round(value)}${suffix}</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
 }
 function updateWarRoom() {
+  const strip=document.getElementById("job-strip");
+  if(strip) strip.innerHTML=`<b>Today's Job: ${currentJob.name}</b> · ${currentJob.need}`;
+  const seamLabel=document.getElementById("hud-seam-label");
+  if(seamLabel) seamLabel.textContent=currentJob.seamLabel.toUpperCase();
   const left=document.getElementById("crew-panel");
   const right=document.getElementById("job-panel");
   if (!left || !right) return;
   const m=metricsFor(hired);
   let crewHtml=`<h3>Your Crew · ${hired.length}/8</h3><div class="sub">Payroll $${m.pay.toLocaleString()} / $${BUDGET.toLocaleString()} per day before burden.</div>`;
   hired.forEach(c=>{
-    crewHtml+=`<div class="crew-row"><img src="${PORTRAITS[c.id]}" alt="${c.name}"><div><b>${c.name}</b><span>${roleLabel(c)} · Shows up ${c.rel}/10 · Seam ${c.seam}/10</span></div><div class="pay">$${c.wage}</div></div>`;
+    crewHtml+=`<div class="crew-row"><img src="${PORTRAITS[c.id]}" alt="${c.name}"><div><b>${c.name}</b><span>${roleLabel(c)} · Shows up ${c.rel}/10 · ${currentJob.seamLabel} ${c.seam}/10</span></div><div class="pay">$${c.wage}</div></div>`;
   });
   for(let i=hired.length;i<8;i++) crewHtml+=`<div class="empty-slot">Open seat ${i+1} — somebody's cousin is available.</div>`;
   crewHtml+=`<h3 style="margin-top:16px">Parking Lot Feed</h3><div class="feed">${feed.slice(0,7).map(x=>`<div>${x}</div>`).join("")}</div>`;
@@ -656,18 +719,18 @@ function updateWarRoom() {
   }
   const warn=m.warnings.length ? m.warnings.map(w=>`<div class="warning">${w}</div>`).join("") : (hired.length>=4?`<div class="goodnote">Crew shape looks balanced. The roof is cautiously optimistic.</div>`:"");
   right.innerHTML=`<h3>5AM War Room</h3>
-    <div class="sub">Job: ${JOB_SQUARES.toLocaleString()} sq ft in 5 days. Need about 1,200 effective sq ft/day after no-shows, heat, fatigue, and reality.</div>
+    <div class="sub"><b>${currentJob.name}</b> · ${jobSquares().toLocaleString()} sq ft in 5 days. ${currentJob.need}. Need about ${Math.round(jobSquares()/5).toLocaleString()} effective sq ft/day after no-shows, heat, fatigue, and reality.</div>
     <div class="forecast">${forecast.map(f=>`<div>${f.day}<b>${f.temp}°</b>${f.monsoon?"Monsoon?":f.wind+" mph"}</div>`).join("")}</div>
     ${meter("Effective output",m.effective,1500," sq ft/day")}
-    ${meter("Field sheet",m.field,1500)}
-    ${meter("Welding capacity",m.weld,750)}
+    ${meter(currentJob.fieldLabel,m.field,1500)}
+    ${meter(currentJob.capacityLabel+" capacity",m.weld,750)}
     ${meter("Detail capacity",m.detail,600)}
     ${meter("Material support",m.support,850)}
     ${meter("Leadership",m.leadership,9,"/10")}
-    <div class="impact"><b>Current bottleneck:</b> ${hired.length?m.limiting:"No crew yet"}<br><b>Attendance:</b> ${hired.length?Math.round(m.reliability*100)+"%":"—"} · <b>Drama:</b> ${hired.length?m.drama.toFixed(1):"—"} · <b>Seam:</b> ${hired.length?m.seam.toFixed(1):"—"}</div>
+    <div class="impact"><b>Current bottleneck:</b> ${hired.length?m.limiting:"No crew yet"}<br><b>Attendance:</b> ${hired.length?Math.round(m.reliability*100)+"%":"—"} · <b>Drama:</b> ${hired.length?m.drama.toFixed(1):"—"} · <b>${currentJob.seamLabel}:</b> ${hired.length?m.seam.toFixed(1):"—"}</div>
     ${impact}${warn}
     <h3 style="margin-top:16px">Moneyball Rule</h3>
-    <div class="sub">Reliability first. Seams second. Speed third. A fast guy creating leaks is just a callback with good cardio.</div>`;
+    <div class="sub">Reliability first. System fit second. Lap/seam quality third. Speed fourth. A fast guy creating leaks is just a callback with good cardio.</div>`;
 }
 
 function eventDeck(day) {
@@ -705,10 +768,22 @@ function eventDeck(day) {
       {label:"Trust the drone",small:"Numbers look great · roof disagrees",effect:{prod:1.02,defects:.4}},
       {label:"Measure it like adults",small:"Slower · accurate",effect:{prod:.96,fix:.5}},
       {label:"Let Old Ray point at things",small:"Ray finds three problems and a story from 1999",effect:{prod:.98,fix:.8}}]},
-    {title:"Monsoon On The Radar",text:"Clouds are building. Every unfinished seam just became a personal enemy.",choices:[
-      {label:"All hands on seams/details",small:"Production dips · quality debt drops",effect:{prod:.93,fix:1.1}},
+    {title:"Monsoon On The Radar",text:"Clouds are building. Every unfinished lap/seam just became a personal enemy.",choices:[
+      {label:"All hands on laps/seams/details",small:"Production dips · quality debt drops",effect:{prod:.93,fix:1.1}},
       {label:"Race the storm",small:"Fast · hidden defects multiply",effect:{prod:1.06,defects:.8}},
       {label:"Tarp and protect the building",small:"Costly · responsible · boring",effect:{cost:520,prod:.9,fix:.5}}]},
+    {title:"Kettle Temperature Argument",text:"Kettle Kenny says the asphalt is perfect. A single-ply guy asks where the seam probe goes. Kenny laughs in built-up roofing.",choices:[
+      {label:"Trust the hot roofer",small:"BUR knowledge matters",effect:{prod:currentJob.id==="bur"?1.05:.94,fix:.4}},
+      {label:"Let the hot-air guys supervise",small:"Wrong system, confident opinions",effect:{prod:.92,defects:.4}},
+      {label:"Check temps and keep moving",small:"Boring, correct",effect:{prod:.98,fix:.5}}]},
+    {title:"Tile Breakage Audit",text:"Somebody walked the tile like it was a parking lot. Tile Rafael heard it from the ground.",choices:[
+      {label:"Slow down and replace broken tile",small:"Quality over cardio",effect:{prod:.94,fix:.8}},
+      {label:"Hide the broken pieces",small:"The rain has a long memory",effect:{prod:1.02,defects:.7}},
+      {label:"Blame the loader",small:"Crane Curt has receipts",effect:{prod:.97,morale:-.03}}]},
+    {title:"Torch Fire Watch",text:"Torch Tommy is moving fast. Safety Steve is following him with an extinguisher, three cones, and a laminated incident form.",choices:[
+      {label:"Proper fire watch",small:"Slower, safer, fewer eyebrows lost",effect:{prod:.95,safety:.05,fix:.3}},
+      {label:"Tommy says he's got it",small:"He does not, in fact, got it",effect:{prod:1.04,defects:.35}},
+      {label:"Swap to cold process for details",small:"Detail quality up",effect:{prod:.97,fix:.6}}]},
     {title:"Overtime Opportunity",text:"The building wants the roof finished early. Money is available. So is exhaustion.",choices:[
       {label:"Take the overtime",small:"+$900 revenue · fatigue rises",effect:{revenue:900,prod:1.07,morale:-.03}},
       {label:"Protect the crew",small:"Steady pace · fewer mistakes",effect:{prod:1,fix:.3}},
@@ -721,7 +796,7 @@ function runJob(auto=false) {
   if (hired.length!==8) return;
   sim={day:0,total:0,defects:0,fixed:0,noShows:0,safety:0,cost:0,revenueBonus:0,morale:0,log:[],usedEvents:new Set(),presentCounts:{},outputBy:{},auto};
   const m=metricsFor(hired);
-  sim.log.push(`Crew locked. Effective projection ${Math.round(m.effective)} sq ft/day. Bottleneck: ${m.limiting}.`);
+  sim.log.push(`${currentJob.name} crew locked. Effective projection ${Math.round(m.effective)} sq ft/day. Bottleneck: ${m.limiting}.`);
   if(hasId(hired,"chip")) sim.log.push("Chip hired. LinkedIn is proud. The roof is not.");
   if(hasId(hired,"boss")) sim.log.push("Your Former Boss brought a clipboard to a roof.");
   if(hasId(hired,"safety")) sim.log.push("Safety Steve deployed the first 75 cones before coffee.");
@@ -776,7 +851,7 @@ function applyChoice(i) {
 function simulateDay(effect,eventTitle,choiceLabel) {
   const day=sim.day;
   const days=["Monday","Tuesday","Wednesday","Thursday","Friday"];
-  const phase = sim.total<900 ? "Tear-off / prep" : sim.total<3900 ? "Field sheet" : sim.total<5400 ? "Seams + details" : "Punch / finish";
+  const phase = sim.total<jobSquares()*.15 ? "Tear-off / prep" : sim.total<jobSquares()*.65 ? currentJob.phaseField : sim.total<jobSquares()*.9 ? currentJob.phaseSeam : "Punch / finish";
   sim.log.push(`--- ${days[day]} · ${phase} ---`);
   sim.log.push(`${eventTitle}: ${choiceLabel}.`);
   const present=[];
@@ -801,7 +876,7 @@ function simulateDay(effect,eventTitle,choiceLabel) {
   const fatigue=1 - day*.016 - Math.max(0,present.reduce((s,c)=>s+Math.max(0,c.age-46),0)/Math.max(1,present.length))*.0015*day;
   let phaseFactor=1;
   if(phase.startsWith("Tear")) phaseFactor=.9+Math.min(.22,m.support/4200);
-  if(phase.startsWith("Seams")) phaseFactor=.88+Math.min(.24,(m.weld+m.detail)/5200);
+  if(phase===currentJob.phaseSeam) phaseFactor=.88+Math.min(.24,(m.weld+m.detail)/5200);
   if(phase.startsWith("Punch")) phaseFactor=.86+Math.min(.26,m.detail/2600);
   const windFactor=forecast[day].wind>=17?.94:forecast[day].wind>=13?.97:1;
   let output=m.effective*heat*fatigue*phaseFactor*windFactor*(1+sim.morale)*(effect.prod||1);
@@ -831,7 +906,7 @@ function simulateDay(effect,eventTitle,choiceLabel) {
   sim.log.push(`Output: ${output.toLocaleString()} sq ft. Present: ${present.length}/8. Bottleneck: ${m.limiting}.`);
   if(fixed>.7) sim.log.push(`Detail crew caught and fixed ${fixed.toFixed(1)} hidden defects.`);
   if(newDefects>1.2) sim.log.push(`Quality debt grew by ${newDefects.toFixed(1)}. The rain will audit this.`);
-  const footer=`${sim.total.toLocaleString()} / ${JOB_SQUARES.toLocaleString()} sq ft · ${present.length}/8 showed · ${temp}°`;
+  const footer=`${sim.total.toLocaleString()} / ${jobSquares().toLocaleString()} sq ft · ${present.length}/8 showed · ${temp}°`;
   return {title:days[day]+" Complete",footer,html:`<b>${phase}</b><br>Output: <b>${output.toLocaleString()} sq ft</b><br>Present: ${present.length}/8 · Bottleneck: ${m.limiting}<br>Hidden defects remaining: ${sim.defects.toFixed(1)}${incident?`<br>${incident}`:""}<br><span style="color:#aaa">${eventTitle}: ${choiceLabel}</span>`};
 }
 function crewValue(c){ return (c.rel*c.seam*c.speed)/c.wage; }
@@ -839,12 +914,12 @@ function finishJob() {
   document.getElementById("event-overlay").style.display="none";
   const m=metricsFor(hired);
   const leaks=Math.max(0,Math.round(sim.defects*(.45+Math.random()*.35)));
-  const done=sim.total>=JOB_SQUARES;
-  const completion=Math.min(1,sim.total/JOB_SQUARES);
-  let contract=39000+sim.revenueBonus;
+  const done=sim.total>=jobSquares();
+  const completion=Math.min(1,sim.total/jobSquares());
+  let contract=currentJob.contract+sim.revenueBonus;
   if(hasId(hired,"estimator")) contract-=6500;
   const revenue=Math.round(contract*completion-(done?0:1800));
-  const materials=Math.round(15500*(.65+.35*completion)), equipment=1800, callbacks=leaks*750;
+  const materials=Math.round(currentJob.materials*(.65+.35*completion)), equipment=1800, callbacks=leaks*750;
   const profit=Math.round(revenue-materials-equipment-sim.cost-callbacks);
   const over=m.pay>BUDGET;
   let score=completion*48 + Math.max(0,18-leaks*4) + Math.max(0,Math.min(16,profit/550)) + Math.max(0,7-sim.noShows) - sim.safety*5 - (over?6:0);
@@ -853,7 +928,7 @@ function finishJob() {
   if(win && grade==="C") grade="B";
   let msg=win ? "Let's go make some money today. Roof done, profit survived, rain has limited ammunition." :
     done ? "Roof is on. The money or the seams took damage." :
-    sim.total>=JOB_SQUARES*.75 ? "Close. The crew almost became a crew." : "Job is dead. Somewhere, a course seller is taking notes.";
+    sim.total>=jobSquares()*.75 ? "Close. The crew almost became a crew." : "Job is dead. Somewhere, a course seller is taking notes.";
   if(over) msg+=" Payroll was over budget.";
   if(leaks>3) msg+=" Callback season is coming.";
   if(hasId(hired,"estimator")) msg+=" The Estimator bid it light. Again.";
@@ -871,9 +946,9 @@ function finishJob() {
     Array.from({length:leaks},(_,i)=>`<span class="leak-dot" style="left:${8+((i*23)%84)}%;top:${18+((i*29)%58)}%"></span>`).join("");
   document.getElementById("outcome-crew").innerHTML=hired.map(c=>`<div><img src="${PORTRAITS[c.id]}" alt="${c.name}"><b>${c.name}</b><br>${roleLabel(c)} · ${sim.presentCounts[c.id]||0}/5 days</div>`).join("");
   document.getElementById("awards").innerHTML=
-    `<b>🏆 MVP:</b> ${mvp.name}<br><b>🪤 Biggest Trap:</b> ${trap.name}<br><b>🔥 Golden Welder:</b> ${welder.name}<br><b>💧 Leak King:</b> ${leakKing.name}<br><b>📱 Most Likely to Text “omw”:</b> ${omw.name}<br><b>📋 Clipboard Award:</b> ${clipboard.name}<br><b>🦺 Cone Count:</b> ${cones}`;
+    `<b>🏆 MVP:</b> ${mvp.name}<br><b>🪤 Biggest Trap:</b> ${trap.name}<br><b>🔥 Golden ${currentJob.id==="single"?"Hot-Air Welder":"System Specialist"}:</b> ${welder.name}<br><b>💧 Leak King:</b> ${leakKing.name}<br><b>📱 Most Likely to Text “omw”:</b> ${omw.name}<br><b>📋 Clipboard Award:</b> ${clipboard.name}<br><b>🦺 Cone Count:</b> ${cones}`;
   document.getElementById("end-stats").innerHTML=
-    `<div><span class='label'>Roof done</span><span class='value'>${sim.total.toLocaleString()} / ${JOB_SQUARES.toLocaleString()} sq ft</span></div>`+
+    `<div><span class='label'>Roof done</span><span class='value'>${sim.total.toLocaleString()} / ${jobSquares().toLocaleString()} sq ft</span></div>`+
     `<div><span class='label'>Profit</span><span class='value ${profit>=0?"good":"bad"}'>$${profit.toLocaleString()}</span></div>`+
     `<div><span class='label'>Payroll / day</span><span class='value ${over?"bad":"good"}'>$${m.pay.toLocaleString()} / $${BUDGET.toLocaleString()}</span></div>`+
     `<div><span class='label'>Leaks after rain</span><span class='value ${leaks<=2?"good":leaks<=3?"warn":"bad"}'>${leaks}</span></div>`+
@@ -882,7 +957,7 @@ function finishJob() {
   sim.log.push(`Rain test: ${leaks} leak${leaks===1?"":"s"}. Profit: $${profit.toLocaleString()}.`);
   document.getElementById("log").innerHTML=sim.log.map(l=>l.startsWith("---")?`<div class='day'>${l.replace(/-/g,"").trim()}</div>`:`<div>${l}</div>`).join("");
   document.getElementById("log").scrollTop=0;
-  lastShareText=`ROOFN — Grade ${grade}\n${hired.map(c=>c.name).join(", ")}\n${sim.total.toLocaleString()}/${JOB_SQUARES.toLocaleString()} sq ft · Profit $${profit.toLocaleString()} · Leaks ${leaks}\nMVP: ${mvp.name} · Biggest trap: ${trap.name}\n8 guys. 2 trucks. 1 roof. roofn.roofiq.dev`;
+  lastShareText=`ROOFN — ${currentJob.name} — Grade ${grade}\n${hired.map(c=>c.name).join(", ")}\n${sim.total.toLocaleString()}/${jobSquares().toLocaleString()} sq ft · Profit $${profit.toLocaleString()} · Leaks ${leaks}\nMVP: ${mvp.name} · Biggest trap: ${trap.name}\n8 guys. 2 trucks. 1 roof. roofn.roofiq.dev`;
   document.getElementById("overlay").style.display="flex";
 }
 async function shareCrew() {

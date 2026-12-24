@@ -13,3 +13,4 @@ Play: https://roofn.roofiq.dev
 - Funny event choices, awards, roof map, and shareable crew outcome
 
 Commercial only. No shingles. No homeowners. Let's go make some money today.
+- Mixed roofing systems: TPO single-ply hot-air welding, built-up/BUR hot roofing, modified bitumen torch, tile, metal panel/flashing, and coating/restoration. Character job fit matters; single-ply guys do not automatically save a BUR job.
