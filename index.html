@@ -303,16 +303,16 @@ const AVATARS = {
   bigmike: "👷", tony: "🔥", ray: "👴", danny: "📱",
   newguy: "🆕", eddie: "😐", carl: "🤠", juan: "🤫",
   pete: "🍻", legend: "👑",
-  marcus:"🧢", sal:"🔧", buck:"🦌", ivan:"❄️", trey:"🎧", hoss:"🐂", vince:"🕶️", oscar:"🌮", chip:"💼", willie:"🎸", boss:"👔", safety:"🦺", estimator:"📐", cousin:"🛻", kettle:"🛢️", tile:"🏺", torch:"🔥", metal:"✂️", coating:"🎨", crane:"🏗️"
+  marcus:"🧢", sal:"🔧", buck:"🦌", ivan:"❄️", trey:"🎧", hoss:"🐂", vince:"🕶️", oscar:"🌮", chip:"💼", willie:"🎸", boss:"👔", safety:"🦺", estimator:"📐", cousin:"🛻", kettle:"🛢️", torch:"🔥", metal:"✂️", coating:"🎨", crane:"🏗️"
 };
 const COLORS = {
   bigmike: "#5d4037", tony: "#d32f2f", ray: "#616161", danny: "#1976d2",
   newguy: "#388e3c", eddie: "#455a64", carl: "#f57c00", juan: "#00796b",
   pete: "#7b1fa2", legend: "#fbc02d",
-  marcus:"#1565c0", sal:"#6a1b9a", buck:"#4e342e", ivan:"#0277bd", trey:"#ad1457", hoss:"#bf360c", vince:"#212121", oscar:"#2e7d32", chip:"#283593", willie:"#ef6c00", boss:"#37474f", safety:"#f9a825", estimator:"#00838f", cousin:"#795548", kettle:"#e65100", tile:"#bf360c", torch:"#c62828", metal:"#1565c0", coating:"#00838f", crane:"#f9a825"
+  marcus:"#1565c0", sal:"#6a1b9a", buck:"#4e342e", ivan:"#0277bd", trey:"#ad1457", hoss:"#bf360c", vince:"#212121", oscar:"#2e7d32", chip:"#283593", willie:"#ef6c00", boss:"#37474f", safety:"#f9a825", estimator:"#00838f", cousin:"#795548", kettle:"#e65100", torch:"#c62828", metal:"#1565c0", coating:"#00838f", crane:"#f9a825"
 };
 
-const PORTRAITS = {"bigmike": "img/bigmike.webp", "tony": "img/tony.webp", "ray": "img/ray.webp", "danny": "img/danny.webp", "newguy": "img/newguy.webp", "eddie": "img/eddie.webp", "carl": "img/carl.webp", "juan": "img/juan.webp", "pete": "img/pete.webp", "legend": "img/legend.webp", "marcus": "img/marcus.webp", "sal": "img/sal.webp", "buck": "img/buck.webp", "ivan": "img/ivan.webp", "trey": "img/trey.webp", "hoss": "img/hoss.webp", "vince": "img/vince.webp", "oscar": "img/oscar.webp", "chip": "img/chip.webp", "willie": "img/willie.webp", "boss": "img/boss.webp", "safety": "img/safety.webp", "estimator": "img/estimator.webp", "cousin": "img/cousin.webp", "kettle": "img/kettle.webp", "tile": "img/tile.webp", "torch": "img/torch.webp", "metal": "img/metal.webp", "coating": "img/coating.webp", "crane": "img/crane.webp"};
+const PORTRAITS = {"bigmike": "img/bigmike.webp", "tony": "img/tony.webp", "ray": "img/ray.webp", "danny": "img/danny.webp", "newguy": "img/newguy.webp", "eddie": "img/eddie.webp", "carl": "img/carl.webp", "juan": "img/juan.webp", "pete": "img/pete.webp", "legend": "img/legend.webp", "marcus": "img/marcus.webp", "sal": "img/sal.webp", "buck": "img/buck.webp", "ivan": "img/ivan.webp", "trey": "img/trey.webp", "hoss": "img/hoss.webp", "vince": "img/vince.webp", "oscar": "img/oscar.webp", "chip": "img/chip.webp", "willie": "img/willie.webp", "boss": "img/boss.webp", "safety": "img/safety.webp", "estimator": "img/estimator.webp", "cousin": "img/cousin.webp", "kettle": "img/kettle.webp", "torch": "img/torch.webp", "metal": "img/metal.webp", "coating": "img/coating.webp", "crane": "img/crane.webp"};
 const CORE = [
   { id:"bigmike", name:"Big Mike", age:42, pos:"Foreman", wage:450, squares:18400, drinkKind:"Whisky", drinkVal:8200, child:"Paid", rel:9, tools:"Own, plus extras", seam:8, speed:6, drama:6, license:"Valid", ability:"Crew listens to him.", weakness:"Expensive, slow in heat.", daily:220 , line:"Crew listens to me. You better listen too.", backstory:"Ran crews for 18 years. Wife runs the books. Still shows up at 4:45."},
   { id:"tony", name:"Tattoo Tony", age:31, pos:"Hot-Air Welder", wage:380, squares:11900, drinkKind:"Beers", drinkVal:9800, child:"Garnished", rel:7, tools:"Own hot-air welder", seam:10, speed:9, drama:8, license:"Don't ask", ability:"Best hot-air seams alive.", weakness:"Parking lot drama risk.", daily:300 , line:"Best hot-air seams alive. Don't ask about the truck.", backstory:"Two baby mamas, one good hot-air welder. Garnishment keeps him honest."},
@@ -339,7 +339,6 @@ const CORE = [
   { id:"estimator", name:"The Estimator", age:41, pos:"Former Employer / Numbers Guy", wage:380, squares:900, drinkKind:"Craft Beers", drinkVal:1900, child:"Paid", rel:8, tools:"Drone, spreadsheet", seam:2, speed:2, drama:5, license:"Valid", ability:"Bid the job 30% light. Again.", weakness:"Has never held a hot-air welder.", daily:30, line:"Squares are squares. How hard can it be?", backstory:"Underbid every job you ever ran. Now he wants field experience."},
   { id:"cousin", name:"Boss's Cousin", age:26, pos:"Nepotism Hire", wage:320, squares:800, drinkKind:"Beers", drinkVal:6100, child:"None yet", rel:4, tools:"Brand new, still in plastic", seam:3, speed:6, drama:9, license:"Suspended", ability:"Untouchable. For now.", weakness:"Reports everything to the family group chat.", daily:80, line:"My cousin said I don't have to do tear-off.", backstory:"Former employer made you train him. He trained you in patience."}
   ,{ id:"kettle", name:"Kettle Kenny", age:49, pos:"Hot Roofer / BUR Kettle Man", wage:390, squares:16800, drinkKind:"Beers", drinkVal:7600, child:"Paid", rel:8, tools:"Kettle, mop, gravel spreader", seam:8, speed:7, drama:5, license:"Valid", ability:"Runs hot asphalt and BUR plies like a diner cook.", weakness:"Smells like a highway. Single-ply guys fear him.", daily:260, line:"Kettle's hot. Keep up or get out of the mop path.", backstory:"Built-up roofing lifer. Asphalt in his boots, timing in his bones."},
-  { id:"tile", name:"Tile Rafael", age:37, pos:"Tile Roofer", wage:360, squares:9400, drinkKind:"None", drinkVal:0, child:"Paid", rel:9, tools:"Tile saw, battens, foam kits", seam:8, speed:6, drama:2, license:"Valid", ability:"Tile layout, underlayment, flashing — clean and patient.", weakness:"Hates flat roofs. Breaks tile if rushed.", daily:215, line:"Tile tells you where it wants to go. Listen.", backstory:"Steep-slope specialist who wandered into commercial work and stayed useful."},
   { id:"torch", name:"Torch Tommy", age:34, pos:"Modified Bitumen Torch Roofer", wage:350, squares:10200, drinkKind:"Beers", drinkVal:6100, child:"Garnished", rel:7, tools:"Torch, propane, fire extinguisher", seam:8, speed:8, drama:6, license:"Valid", ability:"Torch-down laps fast, knows mod-bit details.", weakness:"Eyebrows are optional. Needs fire watch.", daily:270, line:"Blue flame, clean lap, no drama. Usually.", backstory:"Mod-bit specialist. Safety Steve follows him with a cone and a prayer."},
   { id:"metal", name:"Sheet-Metal Sam", age:41, pos:"Metal Panel / Flashing", wage:370, squares:8900, drinkKind:"None", drinkVal:0, child:"Paid", rel:9, tools:"Snips, brake, seamers", seam:9, speed:6, drama:2, license:"Valid", ability:"Panels, coping, counterflashing — measures like a machinist.", weakness:"Slow if the metal shop sent the wrong profile.", daily:240, line:"Flashing is where roofs confess.", backstory:"Roofing-adjacent metal man. Every curb looks better after Sam touches it."},
   { id:"coating", name:"Coating Carla", age:36, pos:"Coating / Restoration", wage:340, squares:8100, drinkKind:"None", drinkVal:0, child:"Paid", rel:9, tools:"Spray rig, rollers, moisture meter", seam:7, speed:7, drama:2, license:"Valid", ability:"Prep, coating, restoration details. Finds wet insulation.", weakness:"Needs dry substrate. Rain ruins her whole personality.", daily:250, line:"Coating is not paint. Prep is the job.", backstory:"Restoration specialist who can save a roof everyone else wanted to tear off."},
@@ -553,32 +552,30 @@ function replay() {
 // ===== ROOFN V2 ENGINE =====
 
 const JOBS=[
- {id:"single",squares:6000,lapDivisor:.5,weight:.3,name:"TPO Single-Ply",need:"Needs hot-air welders, field-sheet speed, and detail hands",seamLabel:"Hot-air seam",capacityLabel:"Hot-air seams",capacityShort:"Hot-air",fieldLabel:"Field sheet",phaseField:"Field sheet",phaseSeam:"Hot-air seams + details",specialist:"true hot-air welder",equipment:"hot-air welders",contract:39000,materials:15500},
- {id:"bur",squares:6000,lapDivisor:.5,weight:.25,name:"Built-Up Roofing (BUR)",need:"Needs a hot roofer/kettle man, mop crew, gravel/support, and detail hands — single-ply guys are not the answer",seamLabel:"Ply lap",capacityLabel:"Hot/BUR laps",capacityShort:"BUR lap",fieldLabel:"Ply sheet / mop work",phaseField:"Hot plies / mop work",phaseSeam:"Ply laps + flood coat/details",specialist:"hot roofer / kettle man",equipment:"kettle and mop stations",contract:43500,materials:17800},
- {id:"mod",squares:5800,lapDivisor:.48,weight:.15,name:"Modified Bitumen",need:"Needs torch hands, lap discipline, detail, and fire watch",seamLabel:"Torch lap",capacityLabel:"Torch laps",capacityShort:"Torch",fieldLabel:"Mod-bit field rolls",phaseField:"Mod-bit field rolls",phaseSeam:"Torch laps + details",specialist:"torch/mod-bit roofer",equipment:"torches",contract:40500,materials:16200},
- {id:"tile",squares:4800,lapDivisor:.34,weight:.1,name:"Tile Roofing",need:"Needs a tile setter, underlayment/batten hands, loader, and flashing detail",seamLabel:"Tile layout/flashing",capacityLabel:"Tile layout",capacityShort:"Tile",fieldLabel:"Tile field",phaseField:"Underlayment / battens / tile field",phaseSeam:"Tile layout + flashing",specialist:"tile roofer",equipment:"tile saws and loading stations",contract:46000,materials:20500},
- {id:"metal",squares:5400,lapDivisor:.4,weight:.1,name:"Metal Panel Roofing",need:"Needs sheet-metal/flashing hands, panel crew, fasteners, and detail",seamLabel:"Panel seam/flashing",capacityLabel:"Panel seams/flashing",capacityShort:"Metal",fieldLabel:"Panel field",phaseField:"Panel field",phaseSeam:"Panel seams + flashing",specialist:"sheet-metal/panel roofer",equipment:"seamers and metal brakes",contract:45500,materials:19800},
- {id:"coating",squares:5400,lapDivisor:.38,weight:.1,name:"Coating / Restoration",need:"Needs prep, coating/restoration hands, moisture checks, and detail",seamLabel:"Coating detail",capacityLabel:"Coating/detail",capacityShort:"Coating",fieldLabel:"Prep / coating field",phaseField:"Prep / coating field",phaseSeam:"Coating details + seams",specialist:"coating/restoration roofer",equipment:"spray rigs and rollers",contract:36500,materials:13200}
+ {id:"single",squares:6000,lapDivisor:.5,weight:.34,name:"TPO Single-Ply",need:"Needs hot-air welders, field-sheet speed, and detail hands",seamLabel:"Hot-air seam",capacityLabel:"Hot-air seams",capacityShort:"Hot-air",fieldLabel:"Field sheet",phaseField:"Field sheet",phaseSeam:"Hot-air seams + details",specialist:"true hot-air welder",equipment:"hot-air welders",contract:39000,materials:15500},
+ {id:"bur",squares:6000,lapDivisor:.5,weight:.28,name:"Built-Up Roofing (BUR)",need:"Needs a hot roofer/kettle man, mop crew, gravel/support, and detail hands — single-ply guys are not the answer",seamLabel:"Ply lap",capacityLabel:"Hot/BUR laps",capacityShort:"BUR lap",fieldLabel:"Ply sheet / mop work",phaseField:"Hot plies / mop work",phaseSeam:"Ply laps + flood coat/details",specialist:"hot roofer / kettle man",equipment:"kettle and mop stations",contract:43500,materials:17800},
+ {id:"mod",squares:5800,lapDivisor:.48,weight:.16,name:"Modified Bitumen",need:"Needs torch hands, lap discipline, detail, and fire watch",seamLabel:"Torch lap",capacityLabel:"Torch laps",capacityShort:"Torch",fieldLabel:"Mod-bit field rolls",phaseField:"Mod-bit field rolls",phaseSeam:"Torch laps + details",specialist:"torch/mod-bit roofer",equipment:"torches",contract:40500,materials:16200},
+ {id:"metal",squares:5400,lapDivisor:.4,weight:.11,name:"Low-Slope Metal / Flashing",need:"Needs sheet-metal/flashing hands, panel crew, fasteners, and detail",seamLabel:"Panel seam/flashing",capacityLabel:"Panel seams/flashing",capacityShort:"Metal",fieldLabel:"Panel field",phaseField:"Panel field",phaseSeam:"Panel seams + flashing",specialist:"sheet-metal/panel roofer",equipment:"seamers and metal brakes",contract:45500,materials:19800},
+ {id:"coating",squares:5400,lapDivisor:.38,weight:.11,name:"Coating / Restoration",need:"Needs prep, coating/restoration hands, moisture checks, and detail",seamLabel:"Coating detail",capacityLabel:"Coating/detail",capacityShort:"Coating",fieldLabel:"Prep / coating field",phaseField:"Prep / coating field",phaseSeam:"Coating details + seams",specialist:"coating/restoration roofer",equipment:"spray rigs and rollers",contract:36500,materials:13200}
 ];
 let currentJob=JOBS[0];
 function jobSquares(){ return currentJob.squares || JOB_SQUARES; }
 function pickJob(){ let r=Math.random(); for(const j of JOBS){ if((r-=j.weight)<=0) return j; } return JOBS[0]; }
 const SPECIALTIES={
- tony:{single:1.18,bur:.55,mod:.72,tile:.45,metal:.6,coating:.65},
- juan:{single:1.18,bur:.58,mod:.75,tile:.48,metal:.65,coating:.7},
- ivan:{single:1.2,bur:.52,mod:.7,tile:.42,metal:.58,coating:.62},
- marcus:{single:1.12,bur:.62,mod:.78,tile:.5,metal:.68,coating:.72},
- kettle:{bur:1.28,mod:.98,single:.5,tile:.4,metal:.45,coating:.72},
- tile:{tile:1.28,metal:.78,coating:.52,single:.46,bur:.42,mod:.52},
- torch:{mod:1.28,bur:.98,single:.64,tile:.46,metal:.56,coating:.62},
- metal:{metal:1.28,tile:.82,single:.74,bur:.56,mod:.66,coating:.62},
- coating:{coating:1.28,single:.8,bur:.74,mod:.72,tile:.52,metal:.66},
- crane:{single:.96,bur:.98,mod:.96,tile:1.02,metal:.98,coating:.94},
- carl:{single:1.06,bur:.76,mod:.82,tile:.52,metal:.62,coating:.68},
- pete:{single:.96,bur:.78,mod:.8,tile:.55,metal:.6,coating:.7},
- willie:{bur:1.06,mod:.96,single:.82,tile:.72,metal:.7,coating:.76},
- sal:{single:.96,bur:.94,mod:.94,tile:.78,metal:.86,coating:.9},
- ray:{single:.96,bur:.92,mod:.92,tile:.8,metal:.88,coating:.84}
+ tony:{single:1.18,bur:.55,mod:.72,metal:.6,coating:.65},
+ juan:{single:1.18,bur:.58,mod:.75,metal:.65,coating:.7},
+ ivan:{single:1.2,bur:.52,mod:.7,metal:.58,coating:.62},
+ marcus:{single:1.12,bur:.62,mod:.78,metal:.68,coating:.72},
+ kettle:{bur:1.28,mod:.98,single:.5,metal:.45,coating:.72},
+ torch:{mod:1.28,bur:.98,single:.64,metal:.56,coating:.62},
+ metal:{metal:1.28,single:.74,bur:.56,mod:.66,coating:.62},
+ coating:{coating:1.28,single:.8,bur:.74,mod:.72,metal:.66},
+ crane:{single:.96,bur:.98,mod:.96,metal:.98,coating:.94},
+ carl:{single:1.06,bur:.76,mod:.82,metal:.62,coating:.68},
+ pete:{single:.96,bur:.78,mod:.8,metal:.6,coating:.7},
+ willie:{bur:1.06,mod:.96,single:.82,metal:.7,coating:.76},
+ sal:{single:.96,bur:.94,mod:.94,metal:.86,coating:.9},
+ ray:{single:.96,bur:.92,mod:.92,metal:.88,coating:.84}
 };
 function systemFit(c){
  const spec=SPECIALTIES[c.id];
@@ -588,7 +585,7 @@ function systemFit(c){
  if(r==="detail") return .9;
  if(r==="tearoff"||r==="loader"||r==="crane") return .94;
  if(r==="labor") return .84;
- if(r==="safety") return currentJob.id==="mod"||currentJob.id==="tile" ? .86 : .72;
+ if(r==="safety") return currentJob.id==="mod" ? .86 : .72;
  if(r==="office") return .36;
  return .78;
 }
@@ -605,20 +602,20 @@ const ROLES = {
   eddie:"allaround", carl:"field", juan:"welder", pete:"field", legend:"foreman",
   marcus:"welder", sal:"detail", buck:"tearoff", ivan:"welder", trey:"labor",
   hoss:"loader", vince:"foreman", oscar:"allaround", chip:"office", willie:"detail",
-  boss:"office", safety:"safety", estimator:"office", cousin:"labor", kettle:"hot", tile:"tile", torch:"torch", metal:"metal", coating:"coating", crane:"crane"
+  boss:"office", safety:"safety", estimator:"office", cousin:"labor", kettle:"hot", torch:"torch", metal:"metal", coating:"coating", crane:"crane"
 };
-const LEADERSHIP = { bigmike:9, legend:9, eddie:7, oscar:7, ray:6, willie:6, safety:5, juan:4, marcus:4, sal:5, vince:4, boss:3, chip:2, estimator:2, kettle:6, tile:5, torch:4, metal:5, coating:6, crane:5 };
-const ROLE_LABELS = { foreman:"Foreman", welder:"Hot-Air Welder", detail:"Detail", labor:"Labor", allaround:"All-Around", field:"Field Sheet", tearoff:"Tear-Off", loader:"Loader", office:"Office / Clipboard", safety:"Safety", hot:"Hot Roofer / BUR", tile:"Tile Roofer", torch:"Torch / Mod-Bit", metal:"Metal / Flashing", coating:"Coating / Restoration", crane:"Crane / Loader" };
+const LEADERSHIP = { bigmike:9, legend:9, eddie:7, oscar:7, ray:6, willie:6, safety:5, juan:4, marcus:4, sal:5, vince:4, boss:3, chip:2, estimator:2, kettle:6, torch:4, metal:5, coating:6, crane:5 };
+const ROLE_LABELS = { foreman:"Foreman", welder:"Hot-Air Welder", detail:"Detail", labor:"Labor", allaround:"All-Around", field:"Field Sheet", tearoff:"Tear-Off", loader:"Loader", office:"Office / Clipboard", safety:"Safety", hot:"Hot Roofer / BUR", torch:"Torch / Mod-Bit", metal:"Metal / Flashing", coating:"Coating / Restoration", crane:"Crane / Loader" };
 
 function roleOf(c) { return ROLES[c.id] || "labor"; }
 function roleLabel(c) { return ROLE_LABELS[roleOf(c)]; }
 function capacities(c) {
   const r = roleOf(c);
   const f = {
-    field:    {field:1.18, welder:.86, detail:.62, labor:.92, allaround:1, tearoff:.72, loader:.52, foreman:.74, office:.14, safety:.24, hot:.92, tile:.82, torch:.95, metal:.86, coating:.9, crane:.38},
-    weld:     {field:.52, welder:1.28, detail:.92, labor:.42, allaround:.92, tearoff:.28, loader:.26, foreman:.62, office:.04, safety:.34, hot:1.08, tile:.62, torch:1.12, metal:.78, coating:.72, crane:.22},
-    detail:   {field:.34, welder:.82, detail:1.38, labor:.34, allaround:.82, tearoff:.2, loader:.18, foreman:.7, office:.05, safety:.52, hot:.82, tile:.95, torch:.88, metal:1.12, coating:.92, crane:.3},
-    support:  {field:.8, welder:.62, detail:.54, labor:1.22, allaround:.92, tearoff:1.45, loader:1.55, foreman:.68, office:.1, safety:.48, hot:.92, tile:.78, torch:.76, metal:.68, coating:.72, crane:1.9}
+    field:    {field:1.18, welder:.86, detail:.62, labor:.92, allaround:1, tearoff:.72, loader:.52, foreman:.74, office:.14, safety:.24, hot:.92, torch:.95, metal:.86, coating:.9, crane:.38},
+    weld:     {field:.52, welder:1.28, detail:.92, labor:.42, allaround:.92, tearoff:.28, loader:.26, foreman:.62, office:.04, safety:.34, hot:1.08, torch:1.12, metal:.78, coating:.72, crane:.22},
+    detail:   {field:.34, welder:.82, detail:1.38, labor:.34, allaround:.82, tearoff:.2, loader:.18, foreman:.7, office:.05, safety:.52, hot:.82, torch:.88, metal:1.12, coating:.92, crane:.3},
+    support:  {field:.8, welder:.62, detail:.54, labor:1.22, allaround:.92, tearoff:1.45, loader:1.55, foreman:.68, office:.1, safety:.48, hot:.92, torch:.76, metal:.68, coating:.72, crane:1.9}
   };
   const fit=systemFit(c);
   return {
@@ -776,10 +773,6 @@ function eventDeck(day) {
       {label:"Trust the hot roofer",small:"BUR knowledge matters",effect:{prod:currentJob.id==="bur"?1.05:.94,fix:.4}},
       {label:"Let the hot-air guys supervise",small:"Wrong system, confident opinions",effect:{prod:.92,defects:.4}},
       {label:"Check temps and keep moving",small:"Boring, correct",effect:{prod:.98,fix:.5}}]},
-    {title:"Tile Breakage Audit",text:"Somebody walked the tile like it was a parking lot. Tile Rafael heard it from the ground.",choices:[
-      {label:"Slow down and replace broken tile",small:"Quality over cardio",effect:{prod:.94,fix:.8}},
-      {label:"Hide the broken pieces",small:"The rain has a long memory",effect:{prod:1.02,defects:.7}},
-      {label:"Blame the loader",small:"Crane Curt has receipts",effect:{prod:.97,morale:-.03}}]},
     {title:"Torch Fire Watch",text:"Torch Tommy is moving fast. Safety Steve is following him with an extinguisher, three cones, and a laminated incident form.",choices:[
       {label:"Proper fire watch",small:"Slower, safer, fewer eyebrows lost",effect:{prod:.95,safety:.05,fix:.3}},
       {label:"Tommy says he's got it",small:"He does not, in fact, got it",effect:{prod:1.04,defects:.35}},
