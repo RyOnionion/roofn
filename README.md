@@ -14,3 +14,4 @@ Play: https://roofn.roofiq.dev
 
 Commercial only. No shingles. No homeowners. Let's go make some money today.
 - Mixed roofing systems: TPO single-ply detail work, built-up/BUR hot roofing, modified bitumen torch, low-slope metal/flashing, and coating/restoration. Character job fit matters; single-ply guys do not automatically save a BUR job.
+- Portraits deploy as separate full-quality WebP files under `img/` (400–512px, quality 86, sharpened), not crushed inline thumbnails. Use `deploy_hq.py` for production deploys; `--final-only` reuses already-registered image blobs.

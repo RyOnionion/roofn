@@ -452,7 +452,7 @@ function renderCard(c) {
   const bg = COLORS[c.id] || "#555";
   const portrait = PORTRAITS[c.id];
   card.innerHTML = `
-    <div class="avatar" style="background:${bg}22; color:${bg}">${portrait ? `<img src="${portrait}" alt="${c.name}">` : emoji}</div>
+    <div class="avatar" style="background:${bg}22; color:${bg}">${portrait ? `<img src="${portrait}" alt="${c.name}" decoding="async" fetchpriority="high">` : emoji}</div>
     <div class="card-body">
       <div class="card-name">${c.name} <span class="wage">$${c.wage}</span></div>
       <div class="card-meta">${c.age} — ${c.pos}</div>
@@ -961,6 +961,8 @@ async function shareCrew() {
 }
 
 init();
+// Preload full-quality portraits after first paint so swipes stay instant.
+setTimeout(()=>{ Object.values(PORTRAITS).forEach(src=>{ const im=new Image(); im.decoding="async"; im.src=src; }); },350);
 </script>
 </body>
 </html>
