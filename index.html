@@ -176,6 +176,63 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
   .strengths { grid-template-columns: 1fr; }
   .avatar { min-height: 105px; }
 }
+
+.layout { flex: 1 1 auto; min-height: 0; display: block; }
+#center { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+.panel { display: none; }
+.panel h3 { color:#f0c040; font-size:.78rem; letter-spacing:2px; text-transform:uppercase; margin:2px 0 10px; }
+.panel .sub { color:#aaa; font-size:.78rem; line-height:1.4; margin-bottom:10px; }
+.crew-row { display:flex; gap:9px; align-items:center; background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:7px; margin-bottom:7px; }
+.crew-row img { width:44px; height:44px; object-fit:contain; border-radius:9px; background:#eee; }
+.crew-row b { display:block; font-size:.88rem; }
+.crew-row span { color:#bbb; font-size:.72rem; }
+.crew-row .pay { margin-left:auto; color:#f0c040; font-weight:800; }
+.empty-slot { border:1px dashed rgba(255,255,255,.22); color:#888; border-radius:12px; padding:12px; margin-bottom:7px; font-size:.8rem; }
+.meter { margin:9px 0; }
+.meter-top { display:flex; justify-content:space-between; font-size:.76rem; color:#ddd; margin-bottom:4px; }
+.bar { height:8px; background:rgba(255,255,255,.1); border-radius:99px; overflow:hidden; }
+.bar i { display:block; height:100%; background:linear-gradient(90deg,#ff8f00,#f0c040); border-radius:99px; }
+.warning { background:rgba(244,67,54,.14); border-left:4px solid #f44336; padding:8px; border-radius:8px; font-size:.8rem; line-height:1.35; margin:8px 0; }
+.goodnote { background:rgba(76,175,80,.14); border-left:4px solid #4caf50; padding:8px; border-radius:8px; font-size:.8rem; line-height:1.35; margin:8px 0; }
+.feed { font-size:.78rem; line-height:1.45; color:#ccc; }
+.feed div { padding:6px 0; border-bottom:1px solid rgba(255,255,255,.07); }
+.forecast { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin:8px 0 12px; }
+.forecast div { background:rgba(255,255,255,.06); border-radius:9px; padding:7px 3px; text-align:center; font-size:.68rem; color:#bbb; }
+.forecast b { display:block; color:#fff; font-size:.82rem; }
+.impact { background:rgba(240,192,64,.1); border:1px solid rgba(240,192,64,.35); border-radius:12px; padding:10px; font-size:.82rem; line-height:1.45; margin:10px 0; }
+.role-line { margin-top:6px; font-size:.7rem; font-weight:800; letter-spacing:.4px; color:#6d4c00; text-transform:uppercase; }
+.outcome-crew { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin:12px 0; }
+.outcome-crew div { background:rgba(255,255,255,.06); border-radius:10px; padding:6px 3px; font-size:.64rem; line-height:1.2; }
+.outcome-crew img { width:100%; height:58px; object-fit:contain; border-radius:8px; background:#eee; }
+.awards { text-align:left; font-size:.82rem; line-height:1.5; background:rgba(240,192,64,.09); border:1px solid rgba(240,192,64,.3); border-radius:12px; padding:10px 12px; margin:10px 0; }
+.roof-map { position:relative; height:74px; background:linear-gradient(90deg,#37474f,#546e7a); border:2px solid #90a4ae; border-radius:10px; overflow:hidden; margin:10px 0; }
+.roof-fill { position:absolute; inset:0 auto 0 0; background:repeating-linear-gradient(90deg,rgba(240,192,64,.85) 0 22px,rgba(255,143,0,.85) 22px 24px); }
+.leak-dot { position:absolute; width:11px; height:11px; border-radius:50%; background:#29b6f6; border:2px solid #fff; box-shadow:0 0 0 3px rgba(41,182,246,.35); }
+.event-box { text-align:left; }
+.event-box h2 { text-align:center; color:#f0c040; margin-bottom:8px; }
+.event-text { line-height:1.5; font-size:.95rem; margin-bottom:14px; }
+.event-choice { display:block; width:100%; text-align:left; margin:8px 0; border-radius:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); line-height:1.35; }
+.event-choice:hover { background:rgba(240,192,64,.18); }
+.event-choice small { display:block; color:#bbb; font-weight:500; margin-top:3px; }
+.day-result { background:#000; border-radius:12px; padding:12px; line-height:1.55; font-size:.9rem; margin-bottom:12px; }
+@media (min-width: 900px) {
+  #app { width:min(100%,1480px); padding:14px 18px; }
+  header { padding:4px 0 10px; }
+  .logo { font-size:2.7rem; }
+  .tagline { font-size:.86rem; }
+  .layout { display:grid; grid-template-columns:305px minmax(390px,520px) 345px; gap:16px; align-items:stretch; justify-content:center; }
+  .panel { display:block; min-height:0; overflow-y:auto; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1); border-radius:20px; padding:16px; backdrop-filter:blur(8px); }
+  #center { min-width:0; }
+  .card { width:min(100%,440px); max-height:760px; }
+  .avatar { min-height:220px; }
+  .hud { font-size:.8rem; }
+  .controls button { min-width:150px; }
+}
+@media (min-width: 900px) and (max-height: 820px) {
+  .logo { font-size:2.1rem; }
+  .avatar { min-height:150px; }
+}
+
 </style>
 </head>
 <body>
@@ -184,6 +241,9 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
     <div class="logo">ROOF<span>N</span></div>
     <div class="tagline">8 Guys · 2 Trucks · 1 Roof</div>
   </header>
+  <div class="layout">
+    <aside class="panel" id="crew-panel"></aside>
+    <main id="center">
   <div class="hud">
     <div><span class="label">CREW</span><span class="value" id="hud-crew">0/8</span></div>
     <div><span class="label">PAYROLL</span><span class="value" id="hud-pay">$0 / $2600</span></div>
@@ -198,7 +258,11 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
     <button class="hire" onclick="hireCard()">HIRE →</button>
   </div>
   <div id="start-area" style="display:none; text-align:center; padding:12px;">
-    <button class="start" onclick="runJob()">RUN THE JOB</button>
+    <button class="start" onclick="runJob(false)">RUN THE JOB</button>
+    <button onclick="runJob(true)">AUTO-RUN</button>
+  </div>
+    </main>
+    <aside class="panel" id="job-panel"></aside>
   </div>
 </div>
 <div id="overlay" class="overlay" style="display:none;">
@@ -206,8 +270,20 @@ button.start { background: #f0c040; color: #111; padding: 12px 36px; }
     <h2 id="result-title">JOB COMPLETE</h2>
     <div class="grade" id="grade">B</div>
     <div id="result-msg" style="margin:6px 0;"></div>
+    <div class="roof-map" id="roof-map"></div>
+    <div class="outcome-crew" id="outcome-crew"></div>
+    <div class="awards" id="awards"></div>
     <div class="end-stats" id="end-stats"></div><div class="scroll-hint">Day-by-day ↓ scroll</div><div class="log" id="log"></div>
+    <button onclick="shareCrew()">SHARE CREW</button>
     <button onclick="replay()">PLAY AGAIN</button>
+  </div>
+</div>
+
+<div id="event-overlay" class="overlay" style="display:none;">
+  <div class="overlay-box event-box">
+    <h2 id="event-title">MONDAY</h2>
+    <div class="event-text" id="event-text"></div>
+    <div id="event-choices"></div>
   </div>
 </div>
 
@@ -301,49 +377,39 @@ function init() {
   shuffle(remaining);
   hired = [];
   showing = null;
+  forecast = makeForecast();
+  feed = ["5:00 AM. Parking lot. Coffee is doing more work than Chip."];
+  document.getElementById("overlay").style.display = "none";
+  document.getElementById("event-overlay").style.display = "none";
   updateHUD();
   showNext();
 }
 
 function updateHUD() {
   const n = hired.length;
-  const pay = hired.reduce((s, c) => s + c.wage, 0);
+  const m = metricsFor(hired);
   document.getElementById("hud-crew").textContent = n + "/8";
   const payEl = document.getElementById("hud-pay");
-  payEl.textContent = "$" + pay + " / $" + BUDGET;
-  payEl.className = "value " + (pay > BUDGET ? "bad" : pay > BUDGET * 0.92 ? "warn" : "good");
-
+  payEl.textContent = "$" + m.pay + " / $" + BUDGET;
+  payEl.className = "value " + (m.pay > BUDGET ? "bad" : m.pay > BUDGET * 0.92 ? "warn" : "good");
   if (n === 0) {
     ["squares","rel","drama","seam"].forEach(id => {
       document.getElementById("hud-" + id).textContent = "—";
       document.getElementById("hud-" + id).className = "value";
     });
-    return;
+  } else {
+    document.getElementById("hud-squares").textContent = Math.round(m.effective);
+    const relEl = document.getElementById("hud-rel");
+    relEl.textContent = Math.round(m.reliability * 100) + "%";
+    relEl.className = "value " + (m.reliability >= .86 ? "good" : m.reliability >= .74 ? "warn" : "bad");
+    const dramaEl = document.getElementById("hud-drama");
+    dramaEl.textContent = m.drama.toFixed(1);
+    dramaEl.className = "value " + (m.drama <= 3 ? "good" : m.drama <= 6 ? "warn" : "bad");
+    const seamEl = document.getElementById("hud-seam");
+    seamEl.textContent = m.seam.toFixed(1);
+    seamEl.className = "value " + (m.seam >= 8 ? "good" : m.seam >= 6 ? "warn" : "bad");
   }
-
-  const has = id => hired.some(c => c.id === id);
-  let dramaMod = 0, relMod = 0;
-  if (has("bigmike") && has("tony")) dramaMod -= 2;
-  if (has("carl") && has("pete")) dramaMod += 3;
-  if (has("ray") && has("newguy")) relMod += 1;
-  if (has("eddie") && has("juan")) relMod += 1;
-  if (has("legend") && has("bigmike")) dramaMod += 2;
-
-  const avgRel = hired.reduce((s,c)=>s+c.rel,0)/n + relMod;
-  const avgDrama = hired.reduce((s,c)=>s+c.drama,0)/n + dramaMod;
-  const avgSeam = hired.reduce((s,c)=>s+c.seam,0)/n;
-  const proj = hired.reduce((s,c)=>s+c.daily,0);
-
-  document.getElementById("hud-squares").textContent = Math.round(proj);
-  const relEl = document.getElementById("hud-rel");
-  relEl.textContent = Math.round(avgRel * 10) + "%";
-  relEl.className = "value " + (avgRel >= 8 ? "good" : avgRel >= 6 ? "warn" : "bad");
-  const dramaEl = document.getElementById("hud-drama");
-  dramaEl.textContent = (Math.round(avgDrama * 10)/10).toFixed(1);
-  dramaEl.className = "value " + (avgDrama <= 3 ? "good" : avgDrama <= 6 ? "warn" : "bad");
-  const seamEl = document.getElementById("hud-seam");
-  seamEl.textContent = (Math.round(avgSeam * 10)/10).toFixed(1);
-  seamEl.className = "value " + (avgSeam >= 8 ? "good" : avgSeam >= 6 ? "warn" : "bad");
+  updateWarRoom();
 }
 
 function showNext() {
@@ -378,6 +444,7 @@ function renderCard(c) {
     <div class="card-body">
       <div class="card-name">${c.name} <span class="wage">$${c.wage}</span></div>
       <div class="card-meta">${c.age} — ${c.pos}</div>
+      <div class="role-line">${roleLabel(c)} · Field ${skill(c,'field')} · Weld ${skill(c,'weld')} · Detail ${skill(c,'detail')} · Support ${skill(c,'support')}</div>
       <div class="stats">
         <b>Production:</b> ${c.daily} sq ft/day · ${c.squares.toLocaleString()} career squares laid<br>
         <b>Seam ${c.seam}/10</b> ${c.seam>=9?"(elite, no leaks)":c.seam>=7?"(solid)":c.seam>=6?"(watch him)":"(leak risk)"} · <b>Speed ${c.speed}/10</b><br>
@@ -394,12 +461,13 @@ function renderCard(c) {
   container.appendChild(card);
   currentCardEl = card;
   setupDrag(card);
+  updateWarRoom();
 }
 
 function hireCard() {
   if (!showing || transitioning || hired.length >= 8) return;
   transitioning = true;
-  hired.push(showing);
+  feed.unshift("Hired "+showing.name+" — "+roleLabel(showing)+"."); hired.push(showing);
   showing = null;
   updateHUD();
   animateSwipe(true);
@@ -409,6 +477,7 @@ function hireCard() {
 function passCard() {
   if (!showing || transitioning) return;
   transitioning = true;
+  feed.unshift("Passed on "+showing.name+". The algorithm is furious.");
   showing = null;
   animateSwipe(false);
   setTimeout(showNext, 280);
@@ -462,114 +531,365 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") passCard();
 });
 
-function runJob() {
-  if (hired.length !== 8) return;
-  const log = [];
-  let total = 0;
-  let leaks = 0;
-  let noShows = 0;
-  const pay = hired.reduce((s, c) => s + c.wage, 0);
-  const over = pay > BUDGET;
-
-  const has = id => hired.some(c => c.id === id);
-  let dramaMod = 0, relMod = 0;
-  if (has("bigmike") && has("tony")) { dramaMod -= 2; log.push("Mike + Tony: drama down."); }
-  if (has("carl") && has("pete")) { dramaMod += 3; log.push("Carl + Pete: Monday disaster."); }
-  if (has("ray") && has("newguy")) { relMod += 1; log.push("Ray + New Guy: rookie levels up."); }
-  if (has("eddie") && has("juan")) { relMod += 1; log.push("Eddie + Juan: reliability core."); }
-  if (has("legend") && has("bigmike")) { dramaMod += 2; log.push("Legend + Mike: ego clash."); }
-  if (has("vince") && (has("bigmike")||has("legend"))) { dramaMod += 2; log.push("Vince + a real boss: ego clash."); }
-  if (has("sal") && has("carl")) log.push("Sal + Carl: Sal fixes Carl's leaks.");
-  if (has("willie") && has("newguy")) { relMod += 1; log.push("Willie + New Guy: rookie levels up."); }
-  if (has("chip")) log.push("Chip hired. LinkedIn is proud. The roof is not.");
-  if (has("boss")) log.push("Your Former Boss is on the crew. He brought a clipboard to a roof.");
-  if (has("safety")) log.push("Safety Steve: 3 toolbox talks before coffee. Nobody fell. Nobody moved.");
-  if (has("estimator")) log.push("The Estimator counted the squares again. Still wrong.");
-  if (has("cousin")) log.push("Boss's Cousin texted the family group chat. Drama incoming.");
-
-  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
-  for (let d = 0; d < DAYS; d++) {
-    log.push("--- " + days[d] + " ---");
-    let dayOut = 0;
-    let present = 0;
-    hired.forEach(c => {
-      let rel = c.rel + relMod;
-      if (d === 0 && ((c.drinkVal > 9000 && c.drinkKind !== "None" && c.drinkKind !== "Quit") || c.id === "pete")) rel -= 2;
-      if (c.id === "danny" && !(has("eddie")||has("bigmike")||has("oscar"))) { if (Math.random() < 0.5) rel -= 3; } // ride solved = Danny value unlocked
-      const chance = Math.max(0.45, Math.min(0.98, 0.35 + rel / 15)); // rel 10=~98%, rel 7=~82%, rel 4=~62%
-      if (Math.random() > chance) {
-        noShows++;
-        log.push(c.name + " no-show.");
-        return;
-      }
-      present++;
-      let out = c.daily;
-      if (c.id === "bigmike" && Math.random() < 0.35) out *= 0.85;
-      if (c.seam < 6 && Math.random() < 0.35) {
-        leaks++;
-        log.push("Leak on " + c.name + "'s section.");
-        out *= 0.7;
-      } else if (c.seam >= 9 && Math.random() < 0.25) {
-        log.push(c.name + " saves the detail.");
-        out *= 1.12;
-      }
-      if ((c.drama + dramaMod) > 6 && Math.random() < 0.3) {
-        const ev = ["Baby mama in parking lot.", "Truck won't start.", "Argument over tools.", "Someone lost the torch.", "Foreman mediating."];
-        log.push(ev[Math.floor(Math.random()*ev.length)] + " (" + c.name + ")");
-        out *= 0.8;
-      }
-      dayOut += out;
-    });
-    total += Math.round(dayOut);
-    log.push("Output: " + Math.round(dayOut) + " sq ft. Present: " + present + "/8");
-  }
-
-  const done = total >= JOB_SQUARES;
-  const clean = leaks <= 2;
-  const showedUp = noShows <= 5;
-
-  let grade = "F";
-  let msg = "";
-  let win = false;
-  if (done && clean && showedUp && !over) {
-    grade = "A"; win = true;
-    msg = "Let's go make some money today. Clean, on time, under budget.";
-  } else if (done && leaks <= 3) {
-    grade = "B"; win = true;
-    msg = "Job finished. A couple leaks patched. Still green. You win.";
-  } else if (done) {
-    grade = "C";
-    msg = "Roof is on. Budget or quality took damage.";
-  } else if (total >= JOB_SQUARES * 0.75) {
-    grade = "D";
-    msg = "Close, but the crew didn't quite get there.";
-  } else {
-    grade = "F";
-    msg = "Crew didn't show or the roof leaked out. Job is dead.";
-  }
-  if (over) msg += " Payroll over budget.";
-  if (leaks > 2) msg += " Too many leaks.";
-  if (noShows > 4) msg += " Too many no-shows.";
-
-  document.getElementById("grade").textContent = grade;
-  document.getElementById("result-title").textContent = win ? "JOB WON" : "JOB LOST";
-  const val = c => (c.rel*c.seam*c.speed)/c.wage;
-  const sorted=[...hired].sort((a,b)=>val(b)-val(a));
-  msg += " MVP: "+sorted[0].name+" (value "+val(sorted[0]).toFixed(2)+"). Biggest trap: "+sorted[sorted.length-1].name+" ("+val(sorted[sorted.length-1]).toFixed(2)+").";
-  document.getElementById("result-msg").textContent = msg;
-  document.getElementById("end-stats").innerHTML =
-    "<div><span class='label'>Roof done</span><span class='value'>" + total.toLocaleString() + " / " + JOB_SQUARES.toLocaleString() + " sq ft</span></div>" +
-    "<div><span class='label'>Payroll / day</span><span class='value " + (over?"bad":"good") + "'>$" + pay.toLocaleString() + " / $" + BUDGET.toLocaleString() + "</span></div>" +
-    "<div><span class='label'>Leaks</span><span class='value " + (leaks<=2?"good":leaks<=3?"warn":"bad") + "'>" + leaks + "</span></div>" +
-    "<div><span class='label'>No-shows (5 days)</span><span class='value " + (noShows<=5?"good":"bad") + "'>" + noShows + "</span></div>";
-  document.getElementById("log").innerHTML = log.map(l => l.startsWith("---") ? "<div class='day'>" + l.replace(/-/g,"").trim() + "</div>" : "<div>" + l + "</div>").join("");
-  document.getElementById("log").scrollTop = 0;
-  document.getElementById("overlay").style.display = "flex";
-}
-
 function replay() {
   document.getElementById("overlay").style.display = "none";
   init();
+}
+
+
+// ===== ROOFN V2 ENGINE =====
+let forecast = [];
+let feed = [];
+let sim = null;
+let currentEvent = null;
+let lastShareText = "";
+
+const ROLES = {
+  bigmike:"foreman", tony:"welder", ray:"detail", danny:"labor", newguy:"labor",
+  eddie:"allaround", carl:"field", juan:"welder", pete:"field", legend:"foreman",
+  marcus:"welder", sal:"detail", buck:"tearoff", ivan:"welder", trey:"labor",
+  hoss:"loader", vince:"foreman", oscar:"allaround", chip:"office", willie:"detail",
+  boss:"office", safety:"safety", estimator:"office", cousin:"labor"
+};
+const LEADERSHIP = { bigmike:9, legend:9, eddie:7, oscar:7, ray:6, willie:6, safety:5, juan:4, marcus:4, sal:5, vince:4, boss:3, chip:2, estimator:2 };
+const ROLE_LABELS = { foreman:"Foreman", welder:"Welder", detail:"Detail", labor:"Labor", allaround:"All-Around", field:"Field Sheet", tearoff:"Tear-Off", loader:"Loader", office:"Office / Clipboard", safety:"Safety" };
+
+function roleOf(c) { return ROLES[c.id] || "labor"; }
+function roleLabel(c) { return ROLE_LABELS[roleOf(c)]; }
+function capacities(c) {
+  const r = roleOf(c);
+  const f = {
+    field:    {field:1.18, welder:.86, detail:.62, labor:.92, allaround:1, tearoff:.72, loader:.52, foreman:.74, office:.14, safety:.24},
+    weld:     {field:.52, welder:1.28, detail:.92, labor:.42, allaround:.92, tearoff:.28, loader:.26, foreman:.62, office:.04, safety:.34},
+    detail:   {field:.34, welder:.82, detail:1.38, labor:.34, allaround:.82, tearoff:.2, loader:.18, foreman:.7, office:.05, safety:.52},
+    support:  {field:.8, welder:.62, detail:.54, labor:1.22, allaround:.92, tearoff:1.45, loader:1.55, foreman:.68, office:.1, safety:.48}
+  };
+  return {
+    field: c.daily * f.field[r],
+    weld: c.daily * (c.seam / 10) * f.weld[r],
+    detail: c.daily * (c.seam / 10) * f.detail[r],
+    support: c.daily * (c.speed / 10) * f.support[r]
+  };
+}
+function skill(c, kind) { return Math.round(capacities(c)[kind]); }
+function hasId(crew, id) { return crew.some(c => c.id === id); }
+
+function metricsFor(crew) {
+  const n = crew.length;
+  const pay = crew.reduce((s,c)=>s+c.wage,0);
+  const raw = crew.reduce((s,c)=>s+c.daily,0);
+  let field=0, detail=0, support=0;
+  const weldParts=[];
+  crew.forEach(c=>{ const k=capacities(c); field+=k.field; detail+=k.detail; support+=k.support; weldParts.push(k.weld); });
+  weldParts.sort((a,b)=>b-a);
+  // Only three welders are staged. Extra elite welders help, but with diminishing returns.
+  const weld = weldParts.reduce((s,v,i)=>s + v * (i<3 ? 1 : .25),0);
+  const leadership = n ? Math.max(...crew.map(c=>LEADERSHIP[c.id] || 3)) : 0;
+  let dramaMod=0, relMod=0, chem=1;
+  if (hasId(crew,"bigmike") && hasId(crew,"tony")) { dramaMod-=2; chem+=.02; }
+  if (hasId(crew,"carl") && hasId(crew,"pete")) { dramaMod+=3; chem-=.04; }
+  if (hasId(crew,"ray") && hasId(crew,"newguy")) { relMod+=1; chem+=.02; }
+  if (hasId(crew,"willie") && hasId(crew,"newguy")) { relMod+=1; chem+=.015; }
+  if (hasId(crew,"eddie") && hasId(crew,"juan")) { relMod+=1; chem+=.02; }
+  if (hasId(crew,"legend") && hasId(crew,"bigmike")) { dramaMod+=2; chem-=.03; }
+  if (hasId(crew,"vince") && (hasId(crew,"bigmike")||hasId(crew,"legend"))) { dramaMod+=2; chem-=.03; }
+  if (hasId(crew,"boss") && hasId(crew,"cousin")) { dramaMod+=2; chem-=.03; }
+  if (hasId(crew,"sal") && hasId(crew,"carl")) chem+=.015;
+  const drama = n ? Math.max(0, crew.reduce((s,c)=>s+c.drama,0)/n + dramaMod) : 0;
+  const seam = n ? crew.reduce((s,c)=>s+c.seam,0)/n : 0;
+  const reliability = n ? crew.reduce((s,c)=>s+Math.max(.42,Math.min(.96,.42+(c.rel+relMod)*.052)),0)/n : 0;
+  const leadFactor = leadership>=9 ? 1.04 : leadership>=8 ? 1.02 : leadership>=7 ? 1 : leadership>=6 ? .96 : .9;
+  const normalized = {
+    "Field sheet": field*1.08,
+    "Welding": weld/.5,
+    "Detail work": detail/.36,
+    "Material support": support/.52,
+    "Raw manpower": raw*1.02
+  };
+  let limiting="Raw manpower", bottleneck=Infinity;
+  Object.entries(normalized).forEach(([k,v])=>{ if(v<bottleneck){bottleneck=v;limiting=k;} });
+  const effective = n ? bottleneck * leadFactor * chem * .9 : 0;
+  const warnings=[];
+  if (n>=4 && leadership<7) warnings.push("No real foreman. Eight opinions, no direction.");
+  if (n>=4 && weld < field*.42) warnings.push("Welding bottleneck: sheet is going down faster than seams can close.");
+  if (n>=4 && detail < field*.3) warnings.push("Detail shortage: curbs, drains, and corners will pile up.");
+  if (n>=4 && support < field*.44) warnings.push("Support shortage: material will not be where the crew needs it.");
+  if (n>=4 && drama>6) warnings.push("Drama load is high enough to become a second job.");
+  if (n>=4 && reliability<.76) warnings.push("Attendance risk: projected output assumes people exist.");
+  if (pay>BUDGET) warnings.push("Payroll is over budget before burden, overtime, or callbacks.");
+  const office = crew.filter(c=>roleOf(c)==="office").length;
+  if (office>=2) warnings.push(office+" clipboard-adjacent hires. The roof has noticed.");
+  return {n,pay,raw,field,weld,detail,support,leadership,drama,seam,reliability,effective,limiting,warnings,dramaMod,relMod};
+}
+
+function makeForecast() {
+  const days=["Mon","Tue","Wed","Thu","Fri"];
+  return days.map((d,i)=>({
+    day:d,
+    temp: Math.round(102 + Math.random()*10 + (i===2?2:0)),
+    wind: Math.round(4 + Math.random()*14),
+    monsoon: i===4 && Math.random()<.45
+  }));
+}
+function meter(label,value,target,suffix="") {
+  const pct=Math.max(0,Math.min(100,Math.round(value/target*100)));
+  return `<div class="meter"><div class="meter-top"><span>${label}</span><b>${Math.round(value)}${suffix}</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+}
+function updateWarRoom() {
+  const left=document.getElementById("crew-panel");
+  const right=document.getElementById("job-panel");
+  if (!left || !right) return;
+  const m=metricsFor(hired);
+  let crewHtml=`<h3>Your Crew · ${hired.length}/8</h3><div class="sub">Payroll $${m.pay.toLocaleString()} / $${BUDGET.toLocaleString()} per day before burden.</div>`;
+  hired.forEach(c=>{
+    crewHtml+=`<div class="crew-row"><img src="${PORTRAITS[c.id]}" alt="${c.name}"><div><b>${c.name}</b><span>${roleLabel(c)} · Shows up ${c.rel}/10 · Seam ${c.seam}/10</span></div><div class="pay">$${c.wage}</div></div>`;
+  });
+  for(let i=hired.length;i<8;i++) crewHtml+=`<div class="empty-slot">Open seat ${i+1} — somebody's cousin is available.</div>`;
+  crewHtml+=`<h3 style="margin-top:16px">Parking Lot Feed</h3><div class="feed">${feed.slice(0,7).map(x=>`<div>${x}</div>`).join("")}</div>`;
+  left.innerHTML=crewHtml;
+
+  let impact="";
+  if (showing && hired.length<8) {
+    const withHim=metricsFor([...hired,showing]);
+    const delta=Math.round(withHim.effective-m.effective);
+    impact=`<div class="impact"><b>If you hire ${showing.name}:</b><br>Effective output ${Math.round(m.effective)} → ${Math.round(withHim.effective)} sq ft/day (${delta>=0?"+":""}${delta})<br>Payroll $${m.pay} → $${withHim.pay}<br>Bottleneck becomes: <b>${withHim.limiting}</b></div>`;
+  }
+  const warn=m.warnings.length ? m.warnings.map(w=>`<div class="warning">${w}</div>`).join("") : (hired.length>=4?`<div class="goodnote">Crew shape looks balanced. The roof is cautiously optimistic.</div>`:"");
+  right.innerHTML=`<h3>5AM War Room</h3>
+    <div class="sub">Job: ${JOB_SQUARES.toLocaleString()} sq ft in 5 days. Need about 1,200 effective sq ft/day after no-shows, heat, fatigue, and reality.</div>
+    <div class="forecast">${forecast.map(f=>`<div>${f.day}<b>${f.temp}°</b>${f.monsoon?"Monsoon?":f.wind+" mph"}</div>`).join("")}</div>
+    ${meter("Effective output",m.effective,1500," sq ft/day")}
+    ${meter("Field sheet",m.field,1500)}
+    ${meter("Welding capacity",m.weld,750)}
+    ${meter("Detail capacity",m.detail,600)}
+    ${meter("Material support",m.support,850)}
+    ${meter("Leadership",m.leadership,9,"/10")}
+    <div class="impact"><b>Current bottleneck:</b> ${hired.length?m.limiting:"No crew yet"}<br><b>Attendance:</b> ${hired.length?Math.round(m.reliability*100)+"%":"—"} · <b>Drama:</b> ${hired.length?m.drama.toFixed(1):"—"} · <b>Seam:</b> ${hired.length?m.seam.toFixed(1):"—"}</div>
+    ${impact}${warn}
+    <h3 style="margin-top:16px">Moneyball Rule</h3>
+    <div class="sub">Reliability first. Seams second. Speed third. A fast guy creating leaks is just a callback with good cardio.</div>`;
+}
+
+function eventDeck(day) {
+  const names=hired.map(c=>c.name);
+  const pool=[
+    {title:"Material Truck Is Late",text:"The rolls are staged at the wrong building. The driver says he is 'five minutes away,' which in construction means bring a chair.",choices:[
+      {label:"Pay the expedite fee",small:"-$450 · production stays on schedule",effect:{cost:450,prod:1}},
+      {label:"Start tear-off and improvise",small:"No cost · support bottleneck gets worse",effect:{prod:.9,defects:.2}},
+      {label:"Send The Estimator to negotiate",small:"He brings a spreadsheet to a loading dock",effect:{prod:.96,morale:-.02}}]},
+    {title:"Inspector Shows Up Early",text:"He has a flashlight, a clipboard, and questions about details nobody has reached yet.",choices:[
+      {label:"Walk him through the plan",small:"Foreman loses time · quality improves",effect:{prod:.95,fix:.7}},
+      {label:"Safety Steve gives the tour",small:"300 cones later, inspector forgets why he came",effect:{prod:.93,safety:.04}},
+      {label:"Chip talks leadership",small:"Inspector leaves confused · morale questionable",effect:{prod:.98,defects:.25}}]},
+    {title:"LinkedIn Interruption",text:"A course seller appears in the parking lot offering 'Crew Scaling Secrets' and an AI dashboard that has never seen a roof.",choices:[
+      {label:"Buy the course",small:"-$600 · absolutely no production gain",effect:{cost:600,prod:.98}},
+      {label:"Tell him jobs need you",small:"Morale up · algorithm offended",effect:{morale:.04,prod:1.01}},
+      {label:"Let Chip network",small:"Chip gains followers · crew loses Chip",effect:{prod:.97,morale:.02}}]},
+    {title:"Burrito Decision",text:"Lunch can save the afternoon or destroy it. The gas station has sushi. Nobody should trust gas-station sushi in Phoenix.",choices:[
+      {label:"Buy real burritos",small:"-$140 · morale and afternoon output up",effect:{cost:140,morale:.05,prod:1.04}},
+      {label:"Gas-station sushi",small:"Cheap · consequences arrive by 2 PM",effect:{cost:45,prod:.9,rel:-.05}},
+      {label:"No lunch, push through",small:"Save money · fatigue and drama rise",effect:{prod:.96,morale:-.04}}]},
+    {title:"Truck Won't Start",text:"One truck is dead, two guys are pointing at the battery, and somebody says, 'It did this yesterday too.'",choices:[
+      {label:"Jump it and roll",small:"Small delay · mostly fine",effect:{prod:.97}},
+      {label:"Pay for a mobile mechanic",small:"-$380 · schedule protected",effect:{cost:380,prod:1}},
+      {label:"Former Boss offers his BMW",small:"It has a clipboard in the passenger seat",effect:{prod:.94,morale:-.02}}]},
+    {title:"Heat Is Talking",text:`Forecast says ${forecast[day].temp}°. The roof is reflecting bad decisions back at the crew.`,choices:[
+      {label:"Shade, water, rotate guys",small:"Slower now · fewer mistakes later",effect:{prod:.95,fix:.4,safety:.04}},
+      {label:"Push through the heat",small:"Fast today · fatigue and defects rise",effect:{prod:1.03,defects:.45,morale:-.03}},
+      {label:"Start earlier tomorrow",small:"Overtime cost · better conditions",effect:{cost:320,prod:1.02}}]},
+    {title:"Family Group Chat",text:"Boss's Cousin has reported the crew's lunch break to the family group chat. Somebody's aunt now has opinions about tear-off.",choices:[
+      {label:"Ignore it",small:"Drama simmers",effect:{prod:.98,morale:-.02}},
+      {label:"Foreman shuts it down",small:"Leadership matters",effect:{prod:1,morale:.02}},
+      {label:"Promote Cousin to morale officer",small:"A title instead of work",effect:{prod:.95,morale:.03}}]},
+    {title:"Drone Flyover",text:"The Estimator launches a drone to count squares. It counts the parking lot twice and misses a drain.",choices:[
+      {label:"Trust the drone",small:"Numbers look great · roof disagrees",effect:{prod:1.02,defects:.4}},
+      {label:"Measure it like adults",small:"Slower · accurate",effect:{prod:.96,fix:.5}},
+      {label:"Let Old Ray point at things",small:"Ray finds three problems and a story from 1999",effect:{prod:.98,fix:.8}}]},
+    {title:"Monsoon On The Radar",text:"Clouds are building. Every unfinished seam just became a personal enemy.",choices:[
+      {label:"All hands on seams/details",small:"Production dips · quality debt drops",effect:{prod:.93,fix:1.1}},
+      {label:"Race the storm",small:"Fast · hidden defects multiply",effect:{prod:1.06,defects:.8}},
+      {label:"Tarp and protect the building",small:"Costly · responsible · boring",effect:{cost:520,prod:.9,fix:.5}}]},
+    {title:"Overtime Opportunity",text:"The building wants the roof finished early. Money is available. So is exhaustion.",choices:[
+      {label:"Take the overtime",small:"+$900 revenue · fatigue rises",effect:{revenue:900,prod:1.07,morale:-.03}},
+      {label:"Protect the crew",small:"Steady pace · fewer mistakes",effect:{prod:1,fix:.3}},
+      {label:"Promise early, hope for miracles",small:"Classic estimating",effect:{revenue:450,defects:.5}}]}
+  ];
+  return pool;
+}
+
+function runJob(auto=false) {
+  if (hired.length!==8) return;
+  sim={day:0,total:0,defects:0,fixed:0,noShows:0,safety:0,cost:0,revenueBonus:0,morale:0,log:[],usedEvents:new Set(),presentCounts:{},outputBy:{},auto};
+  const m=metricsFor(hired);
+  sim.log.push(`Crew locked. Effective projection ${Math.round(m.effective)} sq ft/day. Bottleneck: ${m.limiting}.`);
+  if(hasId(hired,"chip")) sim.log.push("Chip hired. LinkedIn is proud. The roof is not.");
+  if(hasId(hired,"boss")) sim.log.push("Your Former Boss brought a clipboard to a roof.");
+  if(hasId(hired,"safety")) sim.log.push("Safety Steve deployed the first 75 cones before coffee.");
+  if(hasId(hired,"estimator")) sim.log.push("The Estimator counted the squares again. Still wrong.");
+  nextDay();
+}
+function pickEvent(day) {
+  let pool=eventDeck(day).filter((e,i)=>!sim.usedEvents.has(e.title));
+  if(day===4 && forecast[4].monsoon) {
+    const storm=pool.find(e=>e.title.includes("Monsoon"));
+    if(storm) return storm;
+  }
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function nextDay() {
+  if(sim.day>=DAYS) return finishJob();
+  currentEvent=pickEvent(sim.day);
+  sim.usedEvents.add(currentEvent.title);
+  if(sim.auto) {
+    const i=Math.floor(Math.random()*currentEvent.choices.length);
+    const result=applyChoice(i);
+    sim.day++;
+    if(sim.day>=DAYS) finishJob(); else nextDay();
+    return;
+  }
+  const days=["MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY"];
+  document.getElementById("event-title").textContent=days[sim.day]+" · "+currentEvent.title;
+  document.getElementById("event-text").textContent=currentEvent.text;
+  document.getElementById("event-choices").innerHTML=currentEvent.choices.map((c,i)=>
+    `<button class="event-choice" onclick="chooseEvent(${i})">${c.label}<small>${c.small}</small></button>`).join("");
+  document.getElementById("event-overlay").style.display="flex";
+}
+function chooseEvent(i) {
+  const result=applyChoice(i);
+  document.getElementById("event-title").textContent=result.title;
+  document.getElementById("event-text").innerHTML=`<div class="day-result">${result.html}</div>`;
+  document.getElementById("event-choices").innerHTML=`<button class="event-choice" onclick="continueDay()">${sim.day>=DAYS-1?"SEE THE DAMAGE":"NEXT DAY"}<small>${result.footer}</small></button>`;
+  sim.day++;
+}
+function continueDay() {
+  document.getElementById("event-overlay").style.display="none";
+  nextDay();
+}
+function applyChoice(i) {
+  const choice=currentEvent.choices[i];
+  const e=choice.effect||{};
+  sim.cost += e.cost||0;
+  sim.revenueBonus += e.revenue||0;
+  sim.morale = Math.max(-.12,Math.min(.12,sim.morale+(e.morale||0)));
+  return simulateDay(e,currentEvent.title,choice.label);
+}
+function simulateDay(effect,eventTitle,choiceLabel) {
+  const day=sim.day;
+  const days=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  const phase = sim.total<900 ? "Tear-off / prep" : sim.total<3900 ? "Field sheet" : sim.total<5400 ? "Seams + details" : "Punch / finish";
+  sim.log.push(`--- ${days[day]} · ${phase} ---`);
+  sim.log.push(`${eventTitle}: ${choiceLabel}.`);
+  const present=[];
+  hired.forEach(c=>{
+    let chance=Math.max(.42,Math.min(.96,.42+c.rel*.052));
+    if(day===0 && ((c.drinkVal>9000 && c.drinkKind!=="None" && c.drinkKind!=="Quit") || c.id==="pete")) chance-=.13;
+    if(day===4 && (c.child==="Behind"||c.child==="Garnished")) chance+=.04; // payday gravity
+    if(c.id==="danny" && !(hasId(hired,"eddie")||hasId(hired,"bigmike")||hasId(hired,"oscar"))) chance-=.16;
+    if(c.id==="cousin") chance-=.04;
+    chance += (effect.rel||0);
+    if(Math.random()>chance) {
+      sim.noShows++;
+      sim.log.push(c.name+" no-show. Text said 'omw.'");
+    } else {
+      present.push(c);
+      sim.presentCounts[c.id]=(sim.presentCounts[c.id]||0)+1;
+    }
+  });
+  const m=metricsFor(present);
+  const temp=forecast[day].temp;
+  const heat=temp>=111?.88:temp>=108?.93:temp>=105?.97:1;
+  const fatigue=1 - day*.016 - Math.max(0,present.reduce((s,c)=>s+Math.max(0,c.age-46),0)/Math.max(1,present.length))*.0015*day;
+  let phaseFactor=1;
+  if(phase.startsWith("Tear")) phaseFactor=.9+Math.min(.22,m.support/4200);
+  if(phase.startsWith("Seams")) phaseFactor=.88+Math.min(.24,(m.weld+m.detail)/5200);
+  if(phase.startsWith("Punch")) phaseFactor=.86+Math.min(.26,m.detail/2600);
+  const windFactor=forecast[day].wind>=17?.94:forecast[day].wind>=13?.97:1;
+  let output=m.effective*heat*fatigue*phaseFactor*windFactor*(1+sim.morale)*(effect.prod||1);
+  output=Math.max(0,Math.round(output));
+  // Attribute output roughly for awards.
+  present.forEach(c=>{ sim.outputBy[c.id]=(sim.outputBy[c.id]||0)+output*c.daily/Math.max(1,present.reduce((s,x)=>s+x.daily,0)); });
+  let newDefects=0;
+  present.forEach(c=>{
+    newDefects += Math.max(0,7.2-c.seam)*.18;
+    if(c.speed>=9 && c.seam<7) newDefects+=.18;
+    if(c.drama>=8) newDefects+=.1;
+  });
+  newDefects += effect.defects||0;
+  sim.defects += newDefects;
+  let fixed=Math.min(sim.defects,m.detail/1700+(effect.fix||0)*.7+(hasId(present,"sal")?.25:0)+(hasId(present,"ray")?.2:0));
+  sim.defects-=fixed; sim.fixed+=fixed;
+  let incident="";
+  let safetyChance=.012+Math.max(0,m.drama-5)*.006+(temp>=110?.012:0)-(hasId(present,"safety")?.014:0)-(effect.safety||0);
+  if(Math.random()<Math.max(.002,safetyChance)) {
+    sim.safety++; sim.cost+=650; output=Math.round(output*.92);
+    incident="Minor safety stop. Nobody seriously hurt, everybody suddenly remembers the toolbox talk.";
+    sim.log.push(incident);
+  }
+  const presentPay=present.reduce((s,c)=>s+c.wage,0);
+  sim.cost += presentPay*1.28; // wage + burden
+  sim.total += output;
+  sim.log.push(`Output: ${output.toLocaleString()} sq ft. Present: ${present.length}/8. Bottleneck: ${m.limiting}.`);
+  if(fixed>.7) sim.log.push(`Detail crew caught and fixed ${fixed.toFixed(1)} hidden defects.`);
+  if(newDefects>1.2) sim.log.push(`Quality debt grew by ${newDefects.toFixed(1)}. The rain will audit this.`);
+  const footer=`${sim.total.toLocaleString()} / ${JOB_SQUARES.toLocaleString()} sq ft · ${present.length}/8 showed · ${temp}°`;
+  return {title:days[day]+" Complete",footer,html:`<b>${phase}</b><br>Output: <b>${output.toLocaleString()} sq ft</b><br>Present: ${present.length}/8 · Bottleneck: ${m.limiting}<br>Hidden defects remaining: ${sim.defects.toFixed(1)}${incident?`<br>${incident}`:""}<br><span style="color:#aaa">${eventTitle}: ${choiceLabel}</span>`};
+}
+function crewValue(c){ return (c.rel*c.seam*c.speed)/c.wage; }
+function finishJob() {
+  document.getElementById("event-overlay").style.display="none";
+  const m=metricsFor(hired);
+  const leaks=Math.max(0,Math.round(sim.defects*(.45+Math.random()*.35)));
+  const done=sim.total>=JOB_SQUARES;
+  const completion=Math.min(1,sim.total/JOB_SQUARES);
+  let contract=39000+sim.revenueBonus;
+  if(hasId(hired,"estimator")) contract-=6500;
+  const revenue=Math.round(contract*completion-(done?0:1800));
+  const materials=Math.round(15500*(.65+.35*completion)), equipment=1800, callbacks=leaks*750;
+  const profit=Math.round(revenue-materials-equipment-sim.cost-callbacks);
+  const over=m.pay>BUDGET;
+  let score=completion*48 + Math.max(0,18-leaks*4) + Math.max(0,Math.min(16,profit/550)) + Math.max(0,7-sim.noShows) - sim.safety*5 - (over?6:0);
+  let grade=score>=88?"A":score>=74?"B":score>=58?"C":score>=42?"D":"F";
+  const win=done && leaks<=3 && profit>0;
+  if(win && grade==="C") grade="B";
+  let msg=win ? "Let's go make some money today. Roof done, profit survived, rain has limited ammunition." :
+    done ? "Roof is on. The money or the seams took damage." :
+    sim.total>=JOB_SQUARES*.75 ? "Close. The crew almost became a crew." : "Job is dead. Somewhere, a course seller is taking notes.";
+  if(over) msg+=" Payroll was over budget.";
+  if(leaks>3) msg+=" Callback season is coming.";
+  if(hasId(hired,"estimator")) msg+=" The Estimator bid it light. Again.";
+  const sorted=[...hired].sort((a,b)=>crewValue(b)-crewValue(a));
+  const mvp=sorted[0], trap=sorted[sorted.length-1];
+  const leakKing=[...hired].sort((a,b)=>a.seam-b.seam || b.speed-a.speed)[0];
+  const omw=[...hired].sort((a,b)=>(sim.presentCounts[a.id]||0)-(sim.presentCounts[b.id]||0) || a.rel-b.rel)[0];
+  const welder=[...hired].sort((a,b)=>(b.seam*skill(b,"weld"))-(a.seam*skill(a,"weld")))[0];
+  const clipboard=hired.find(c=>c.id==="boss")||hired.find(c=>c.id==="chip")||hired.find(c=>c.id==="estimator")||[...hired].sort((a,b)=>b.drama-a.drama)[0];
+  const cones=hasId(hired,"safety")?300:Math.round(18+m.drama*4);
+  document.getElementById("grade").textContent=grade;
+  document.getElementById("result-title").textContent=win?"JOB WON":"JOB LOST";
+  document.getElementById("result-msg").textContent=msg;
+  document.getElementById("roof-map").innerHTML=`<div class="roof-fill" style="width:${Math.round(completion*100)}%"></div>`+
+    Array.from({length:leaks},(_,i)=>`<span class="leak-dot" style="left:${8+((i*23)%84)}%;top:${18+((i*29)%58)}%"></span>`).join("");
+  document.getElementById("outcome-crew").innerHTML=hired.map(c=>`<div><img src="${PORTRAITS[c.id]}" alt="${c.name}"><b>${c.name}</b><br>${roleLabel(c)} · ${sim.presentCounts[c.id]||0}/5 days</div>`).join("");
+  document.getElementById("awards").innerHTML=
+    `<b>🏆 MVP:</b> ${mvp.name}<br><b>🪤 Biggest Trap:</b> ${trap.name}<br><b>🔥 Golden Welder:</b> ${welder.name}<br><b>💧 Leak King:</b> ${leakKing.name}<br><b>📱 Most Likely to Text “omw”:</b> ${omw.name}<br><b>📋 Clipboard Award:</b> ${clipboard.name}<br><b>🦺 Cone Count:</b> ${cones}`;
+  document.getElementById("end-stats").innerHTML=
+    `<div><span class='label'>Roof done</span><span class='value'>${sim.total.toLocaleString()} / ${JOB_SQUARES.toLocaleString()} sq ft</span></div>`+
+    `<div><span class='label'>Profit</span><span class='value ${profit>=0?"good":"bad"}'>$${profit.toLocaleString()}</span></div>`+
+    `<div><span class='label'>Payroll / day</span><span class='value ${over?"bad":"good"}'>$${m.pay.toLocaleString()} / $${BUDGET.toLocaleString()}</span></div>`+
+    `<div><span class='label'>Leaks after rain</span><span class='value ${leaks<=2?"good":leaks<=3?"warn":"bad"}'>${leaks}</span></div>`+
+    `<div><span class='label'>Defects fixed</span><span class='value good'>${sim.fixed.toFixed(1)}</span></div>`+
+    `<div><span class='label'>No-shows</span><span class='value ${sim.noShows<=5?"good":"bad"}'>${sim.noShows}</span></div>`;
+  sim.log.push(`Rain test: ${leaks} leak${leaks===1?"":"s"}. Profit: $${profit.toLocaleString()}.`);
+  document.getElementById("log").innerHTML=sim.log.map(l=>l.startsWith("---")?`<div class='day'>${l.replace(/-/g,"").trim()}</div>`:`<div>${l}</div>`).join("");
+  document.getElementById("log").scrollTop=0;
+  lastShareText=`ROOFN — Grade ${grade}\n${hired.map(c=>c.name).join(", ")}\n${sim.total.toLocaleString()}/${JOB_SQUARES.toLocaleString()} sq ft · Profit $${profit.toLocaleString()} · Leaks ${leaks}\nMVP: ${mvp.name} · Biggest trap: ${trap.name}\n8 guys. 2 trucks. 1 roof. roofn.roofiq.dev`;
+  document.getElementById("overlay").style.display="flex";
+}
+async function shareCrew() {
+  try {
+    if(navigator.share) await navigator.share({title:"My ROOFN Crew",text:lastShareText,url:"https://roofn.roofiq.dev"});
+    else { await navigator.clipboard.writeText(lastShareText); alert("Crew copied. Go make LinkedIn jealous."); }
+  } catch(e) {}
 }
 
 init();

@@ -7,4 +7,9 @@ Hire 8 of 24, stay under $2,600/day payroll, finish 6,000 sq ft in 5 days, no le
 
 Play: https://roofn.roofiq.dev
 
+## V2
+- Realism engine: role bottlenecks, job phases, quality debt, heat, fatigue, chemistry, equipment limits, profit and callbacks
+- Desktop 5AM War Room with crew panel, candidate impact, role coverage, forecast, and parking-lot feed
+- Funny event choices, awards, roof map, and shareable crew outcome
+
 Commercial only. No shingles. No homeowners. Let's go make some money today.
