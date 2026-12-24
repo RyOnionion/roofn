@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROOFN — 8 Guys. 2 Trucks. 1 Roof.</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: radial-gradient(120% 90% at 50% 0%, #2b1a05 0%, #14100a 45%, #0d0d0d 100%);
+  color: #eee;
+  min-height: 100dvh;
+}
+#app {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 6px 10px;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+header { text-align: center; padding: 10px 0 6px; }
+.logo { font-size: 2.2rem; font-weight: 900; letter-spacing: 6px; line-height:1;
+  background: linear-gradient(180deg,#ffe082,#f0c040 55%,#ff8f00);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,.55)); }
+.logo span { -webkit-text-fill-color:#fff; color:#fff; }
+.tagline { margin-top:3px; font-size:.82rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#fff; }
+.subtitle { font-size: 0.72rem; color: #b8a888; margin-top: 2px; }
+.pills { display:flex; gap:6px; justify-content:center; margin-top:7px; flex-wrap:wrap; }
+.pill { font-size:.68rem; font-weight:800; letter-spacing:1px; padding:5px 10px; border-radius:999px;
+  background:rgba(240,192,64,.14); color:#f0c040; border:1px solid rgba(240,192,64,.45); }
+.pill.alt { background:rgba(255,255,255,.08); color:#ddd; border-color:rgba(255,255,255,.2); }
+.hud {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 5px;
+  padding: 6px 0;
+  font-size: 0.75rem;
+}
+.hud div { background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); padding: 7px 8px; border-radius: 10px; backdrop-filter: blur(6px); }
+.hud .label { color: #666; font-size: 0.65rem; display: block; }
+.hud .value { font-weight: 700; }
+.good { color: #4caf50; }
+.warn { color: #ff9800; }
+.bad { color: #f44336; }
+.card-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+}
+.card {
+  width: min(92vw, 340px);
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,.15);
+  overflow: hidden;
+  position: absolute;
+  transition: transform 0.25s ease, opacity 0.25s;
+  user-select: none;
+  touch-action: none;
+}
+.card.dragging { transition: none; }
+.card.swipe-right { transform: translateX(140%) rotate(20deg); opacity: 0; }
+.card.swipe-left { transform: translateX(-140%) rotate(-20deg); opacity: 0; }
+.avatar {
+  height: 150px;
+  overflow:hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  background: #f0f0f0;
+}
+.card-body { padding: 8px 12px 10px; }
+.card-name { font-size: 1.2rem; font-weight: 700; }
+.wage { float: right; color: #1b5e20; font-weight: 700; }
+.card-meta { color: #555; font-size: 0.85rem; margin-bottom: 5px; }
+.stats { font-size: 0.72rem; line-height: 1.35; color: #333; }
+.ability, .weakness {
+  margin-top: 5px;
+  font-size: 0.75rem;
+  padding: 5px 7px;
+  border-radius: 5px;
+}
+.ability { background: #f5f5f5; border-left: 3px solid #f0c040; }
+.weakness { background: #fff8e1; border-left: 3px solid #ff9800; }
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 8px 0 4px;
+}
+button {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 11px 26px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.hire { background: linear-gradient(180deg,#43a047,#2e7d32); box-shadow:0 6px 18px rgba(46,125,50,.45); }
+button.pass { background: linear-gradient(180deg,#e53935,#b71c1c); box-shadow:0 6px 18px rgba(198,40,40,.4); }
+button.start { background: #f0c040; color: #111; padding: 12px 36px; }
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 12px;
+}
+.overlay-box {
+  background: #1a1a1a;
+  border: 2px solid #f0c040;
+  border-radius: 10px;
+  padding: 18px;
+  max-width: 400px;
+  width: 100%;
+  max-height: 92dvh;
+  overflow-y: auto;
+  text-align: center;
+}
+.grade { font-size: 4.5rem; font-weight: 900; color: #f0c040; line-height: 1; margin: 6px 0; }
+.log {
+  text-align: left;
+  font-size: 0.78rem;
+  max-height: 92px;
+  overflow-y: auto;
+  background: #000;
+  padding: 8px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+footer { text-align: center; font-size: 0.65rem; color: #444; padding: 6px; }
+@media (max-height: 760px) {
+  .backstory { display:none; }
+  .subtitle { display:none; }
+  .avatar { height: 72px; font-size: 2.8rem; }
+  .stats { font-size: .68rem; line-height: 1.3; }
+  .ability,.weakness { font-size:.7rem; padding:4px 6px; }
+  footer { display:none; }
+}
+.card { max-height: 100%; overflow-y:auto; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="logo">ROOF<span>N</span></div>
+    <div class="tagline">8 Guys · 2 Trucks · 1 Roof</div>
+    <div class="subtitle">Moneyball the perfect crew. Swipe right to hire. Left to save your sanity.</div>
+    <div class="pills"><span class="pill">5AM PARKING LOT</span><span class="pill alt">BUDGET $2,600/DAY</span><span class="pill alt">HIRE 8 OF 24</span></div>
+  </header>
+  <div class="hud">
+    <div><span class="label">CREW</span><span class="value" id="hud-crew">0/8</span></div>
+    <div><span class="label">PAYROLL</span><span class="value" id="hud-pay">$0 / $2600</span></div>
+    <div><span class="label">SQ FT/DAY</span><span class="value" id="hud-squares">—</span></div>
+    <div><span class="label">RELIABILITY</span><span class="value" id="hud-rel">—</span></div>
+    <div><span class="label">DRAMA</span><span class="value" id="hud-drama">—</span></div>
+    <div><span class="label">SEAM</span><span class="value" id="hud-seam">—</span></div>
+  </div>
+  <div class="card-container" id="card-container"></div>
+  <div class="controls" id="controls">
+    <button class="pass" onclick="passCard()">← PASS</button>
+    <button class="hire" onclick="hireCard()">HIRE →</button>
+  </div>
+  <div id="start-area" style="display:none; text-align:center; padding:12px;">
+    <button class="start" onclick="runJob()">RUN THE JOB</button>
+  </div>
+</div>
+<div id="overlay" class="overlay" style="display:none;">
+  <div class="overlay-box">
+    <h2 id="result-title">JOB COMPLETE</h2>
+    <div class="grade" id="grade">B</div>
+    <div id="result-msg" style="margin:6px 0;"></div>
+    <div class="end-stats" id="end-stats"></div><div class="scroll-hint">Day-by-day ↓ scroll</div><div class="log" id="log"></div>
+    <button onclick="replay()">PLAY AGAIN</button>
+  </div>
+</div>
+<footer>Commercial only. No shingles. No homeowners. Let's go make some money today.</footer>
+
+<script>
+// ========== TWEAK THESE ==========
+const BUDGET = 2600;
+const JOB_SQUARES = 6000; // sq ft total (60 squares). 1200/day needed; avg man ~200 sq ft/day before no-shows, so a decent crew wins
+const DAYS = 5;
+
+const AVATARS = {
+  bigmike: "👷", tony: "🔥", ray: "👴", danny: "📱",
+  newguy: "🆕", eddie: "😐", carl: "🤠", juan: "🤫",
+  pete: "🍻", legend: "👑",
+  marcus:"🧢", sal:"🔧", buck:"🦌", ivan:"❄️", trey:"🎧", hoss:"🐂", vince:"🕶️", oscar:"🌮", chip:"💼", willie:"🎸", boss:"👔", safety:"🦺", estimator:"📐", cousin:"🛻"
+};
+const COLORS = {
+  bigmike: "#5d4037", tony: "#d32f2f", ray: "#616161", danny: "#1976d2",
+  newguy: "#388e3c", eddie: "#455a64", carl: "#f57c00", juan: "#00796b",
+  pete: "#7b1fa2", legend: "#fbc02d",
+  marcus:"#1565c0", sal:"#6a1b9a", buck:"#4e342e", ivan:"#0277bd", trey:"#ad1457", hoss:"#bf360c", vince:"#212121", oscar:"#2e7d32", chip:"#283593", willie:"#ef6c00", boss:"#37474f", safety:"#f9a825", estimator:"#00838f", cousin:"#795548"
+};
+
+const PORTRAITS = {"bigmike": "img/bigmike.webp", "tony": "img/tony.webp", "ray": "img/ray.webp", "danny": "img/danny.webp", "newguy": "img/newguy.webp", "eddie": "img/eddie.webp", "carl": "img/carl.webp", "juan": "img/juan.webp", "pete": "img/pete.webp", "legend": "img/legend.webp", "marcus": "img/marcus.webp", "sal": "img/sal.webp", "buck": "img/buck.webp", "ivan": "img/ivan.webp", "trey": "img/trey.webp", "hoss": "img/hoss.webp", "vince": "img/vince.webp", "oscar": "img/oscar.webp", "chip": "img/chip.webp", "willie": "img/willie.webp", "boss": "img/boss.webp", "safety": "img/safety.webp", "estimator": "img/estimator.webp", "cousin": "img/cousin.webp"};
+const CORE = [
+  { id:"bigmike", name:"Big Mike", age:42, pos:"Foreman", wage:450, squares:18400, drinkKind:"Whisky", drinkVal:8200, child:"Paid", rel:9, tools:"Own, plus extras", seam:8, speed:6, drama:6, license:"Valid", ability:"Crew listens to him.", weakness:"Expensive, slow in heat.", daily:220 , line:"Crew listens to me. You better listen too.", backstory:"Ran crews for 18 years. Wife runs the books. Still shows up at 4:45."},
+  { id:"tony", name:"Tattoo Tony", age:31, pos:"Welder", wage:380, squares:11900, drinkKind:"Beers", drinkVal:9800, child:"Garnished", rel:7, tools:"Own welder", seam:10, speed:9, drama:8, license:"Don't ask", ability:"Best seams alive.", weakness:"Parking lot drama risk.", daily:300 , line:"Best seams alive. Don't ask about the truck.", backstory:"Two baby mamas, one good welder. Garnishment keeps him honest."},
+  { id:"ray", name:"Old Ray", age:58, pos:"Detail Man", wage:320, squares:24000, drinkKind:"Quit", drinkVal:0, child:"Done", rel:10, tools:"Own, from 1999", seam:10, speed:5, drama:1, license:"Valid", ability:"Saves every curb, drain, and corner.", weakness:"Knees shot, can't run field sheet.", daily:180 , line:"I'll save the corners. Knees permitting.", backstory:"Been on commercial decks since the nineties. Knees are shot but the details aren't."},
+  { id:"danny", name:"Little Danny", age:23, pos:"Labor / Fast Hands", wage:220, squares:2300, drinkKind:"Beers", drinkVal:4500, child:"None yet", rel:5, tools:"Borrows yours", seam:6, speed:10, drama:5, license:"Suspended", ability:"Fastest tear-off alive.", weakness:"Quits by lunch if hot / no ride.", daily:200 , line:"I need a ride or I'm gone by lunch.", backstory:"Fast hands, no car, phone always out. Reliable only if someone picks him up."},
+  { id:"newguy", name:"New Guy", age:19, pos:"Rookie", wage:160, squares:0, drinkKind:"Near Misses", drinkVal:2, child:"None", rel:6, tools:"None", seam:5, speed:6, drama:2, license:"Valid, mom's car", ability:"Cheap, eager, might be a star.", weakness:"Might fall off, might be useless. Pure gamble.", daily:50, isRookie:true , line:"I'll do whatever. Just tell me where to stand.", backstory:"Just got the hard hat. Mom drops him off. Could be anything."},
+  { id:"eddie", name:"Steady Eddie", age:36, pos:"All-Around", wage:300, squares:9700, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"Own", seam:7, speed:7, drama:1, license:"Valid", ability:"Shows up, does everything decent, no surprises.", weakness:"No star skill, boring pick that wins jobs.", daily:230 , line:"I'll be there. No surprises.", backstory:"Never late, never loud, never the guy they talk about. Jobs get done."},
+  { id:"carl", name:"Cowboy Carl", age:39, pos:"Speed Demon", wage:340, squares:13500, drinkKind:"Whisky", drinkVal:6400, child:"Behind", rel:6, tools:"Own, beat up", seam:5, speed:10, drama:7, license:"Valid, barely", ability:"Lays field sheet faster than anyone.", weakness:"Leaks. Every leak is Carl.", daily:300 , line:"I lay sheet faster than anyone. Leaks are your problem.", backstory:"Fastest sheet in the metro. Also the reason for half the callbacks."},
+  { id:"juan", name:"Quiet Juan", age:34, pos:"Welder / Detail", wage:360, squares:10800, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"Own, immaculate", seam:9, speed:7, drama:1, license:"Valid", ability:"Moneyball steal — elite seams, no drama, underpriced.", weakness:"Won't lead, won't train new guys.", daily:280 , line:"I don't talk. I weld.", backstory:"Doesn't drink, doesn't talk, doesn't miss. Tools stay cleaner than the roof."},
+  { id:"pete", name:"Party Pete", age:27, pos:"Morale / Risk", wage:240, squares:5600, drinkKind:"Beers", drinkVal:14900, child:"Behind", rel:4, tools:"Lost yours", seam:7, speed:8, drama:8, license:"Suspended", ability:"Crew loves him, energy up.", weakness:"Monday no-show, hungover seams.", daily:190 , line:"Crew loves me. Mondays are rough.", backstory:"Keeps the crew laughing until Monday. Then he doesn't show."},
+  { id:"legend", name:"The Legend", age:51, pos:"Closer", wage:500, squares:21000, drinkKind:"Whisky", drinkVal:4100, child:"Paid, plus grandkids", rel:8, tools:"Own truck, own crew if needed", seam:9, speed:6, drama:4, license:"Valid", ability:"Can run the whole job if you disappear.", weakness:"Blows your budget, wants your job.", daily:240 , line:"I can run this whole job. If the money's right.", backstory:"Ran his own crew for a decade. Now he just wants the good jobs and the money."}
+  ,{ id:"marcus", name:"Marcus", age:29, pos:"Welder", wage:350, squares:8600, drinkKind:"Beers", drinkVal:2100, child:"Paid", rel:9, tools:"Own", seam:8, speed:8, drama:2, license:"Valid", ability:"Fast seams, no drama. Quiet value.", weakness:"Won't run a crew.", daily:270, line:"I weld, I go home.", backstory:"Church on Sunday, roof Monday. Boring in the best way."},
+  { id:"sal", name:"Sal the Fixer", age:47, pos:"Repair / Detail", wage:330, squares:15200, drinkKind:"Whisky", drinkVal:3900, child:"Paid", rel:8, tools:"Own, every patch kit", seam:9, speed:5, drama:3, license:"Valid", ability:"Fixes Carl's leaks.", weakness:"Slow on field sheet.", daily:170, line:"Who welded this? Never mind, I'll fix it.", backstory:"Callback king. If it leaks, Sal already knows why."},
+  { id:"buck", name:"Buck", age:44, pos:"Tear-Off", wage:280, squares:9800, drinkKind:"Beers", drinkVal:7200, child:"Behind", rel:7, tools:"Own saw", seam:4, speed:9, drama:5, license:"Valid", ability:"Tear-off animal.", weakness:"Do not let him weld.", daily:260, line:"I tear it off. Somebody else puts it back.", backstory:"Strong as an ox, seams like a screen door."},
+  { id:"ivan", name:"Ivan", age:38, pos:"Welder", wage:390, squares:12400, drinkKind:"Vodka", drinkVal:1800, child:"Paid", rel:10, tools:"Own, immaculate", seam:10, speed:7, drama:1, license:"Valid", ability:"Perfect seams, every time.", weakness:"Expensive, zero small talk.", daily:290, line:"Seam is good. Next.", backstory:"Trained overseas. Measures twice, welds once."},
+  { id:"trey", name:"Trey", age:25, pos:"Labor", wage:200, squares:3100, drinkKind:"Beers", drinkVal:5600, child:"None yet", rel:6, tools:"Borrows yours", seam:6, speed:9, drama:6, license:"Valid", ability:"Cheap speed, good energy.", weakness:"Earbuds in, instructions out.", daily:180, line:"What? Yeah I got it.", backstory:"Fast, distracted, surprisingly strong."},
+  { id:"hoss", name:"Hoss", age:40, pos:"Loader / Muscle", wage:260, squares:7400, drinkKind:"Beers", drinkVal:8900, child:"Garnished", rel:8, tools:"Own gloves", seam:5, speed:7, drama:4, license:"Valid", ability:"Carries what two men carry.", weakness:"Not a detail guy.", daily:200, line:"Where you want it?", backstory:"Forklift with a heartbeat."},
+  { id:"vince", name:"Vince", age:35, pos:"Foreman (Wannabe)", wage:420, squares:9100, drinkKind:"Whisky", drinkVal:5100, child:"Behind", rel:7, tools:"Own truck", seam:7, speed:6, drama:9, license:"Valid", ability:"Talks like a boss.", weakness:"Ego, crew tunes him out.", daily:120, line:"Back when I ran my own crew...", backstory:"Legend energy, half the production."},
+  { id:"oscar", name:"Oscar", age:33, pos:"All-Around", wage:310, squares:8900, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"Own", seam:8, speed:7, drama:1, license:"Valid", ability:"Eddie/Juan class. Underpriced.", weakness:"No star skill.", daily:240, line:"5am. I'll be there.", backstory:"Family man, lunch packed, never late."},
+  { id:"chip", name:"Chip", age:28, pos:"Sales Guy's Nephew", wage:300, squares:1200, drinkKind:"Craft Beers", drinkVal:3400, child:"None", rel:5, tools:"New, unused", seam:4, speed:5, drama:7, license:"Valid, new truck", ability:"Great LinkedIn.", weakness:"Can't roof. Selling you himself.", daily:60, line:"I'm more of a leadership guy.", backstory:"Algorithm hire. Heart says pass."},
+  { id:"willie", name:"Willie", age:52, pos:"Old Hand", wage:290, squares:19800, drinkKind:"Beers", drinkVal:10200, child:"Done", rel:8, tools:"Own, from 1999", seam:8, speed:5, drama:2, license:"Valid", ability:"Mentor, steady detail.", weakness:"Slow, heat gets him.", daily:170, line:"1999. Same roof, different building.", backstory:"Ray's generation. Teaches rookies right."}
+  ,{ id:"boss", name:"Your Former Boss", age:55, pos:"Ex-Employer / Now Applying", wage:600, squares:4000, drinkKind:"Espresso Martinis", drinkVal:2800, child:"Alimony: Paid", rel:6, tools:"A clipboard", seam:3, speed:3, drama:10, license:"Valid, leased BMW", ability:"Knows where every dollar went. His.", weakness:"Will try to rehire YOU by Friday.", daily:40, line:"I taught you everything you know.", backstory:"Fired you, lost the company, now needs a job. Awkward."},
+  { id:"safety", name:"Safety Steve", age:46, pos:"Safety / Former Employer Hall Monitor", wage:340, squares:6000, drinkKind:"None", drinkVal:0, child:"Paid", rel:10, tools:"300 cones, laminated rules", seam:6, speed:4, drama:6, license:"Valid", ability:"Nobody falls. Nobody bleeds. Nobody works fast.", weakness:"Stops the job for a missing glove.", daily:60, line:"We need a toolbox talk about the toolbox talk.", backstory:"Former employer sent him to slow you down. It worked."},
+  { id:"estimator", name:"The Estimator", age:41, pos:"Former Employer / Numbers Guy", wage:380, squares:900, drinkKind:"Craft Beers", drinkVal:1900, child:"Paid", rel:8, tools:"Drone, spreadsheet", seam:2, speed:2, drama:5, license:"Valid", ability:"Bid the job 30% light. Again.", weakness:"Has never held a welder.", daily:30, line:"Squares are squares. How hard can it be?", backstory:"Underbid every job you ever ran. Now he wants field experience."},
+  { id:"cousin", name:"Boss's Cousin", age:26, pos:"Nepotism Hire", wage:320, squares:800, drinkKind:"Beers", drinkVal:6100, child:"None yet", rel:4, tools:"Brand new, still in plastic", seam:3, speed:6, drama:9, license:"Suspended", ability:"Untouchable. For now.", weakness:"Reports everything to the family group chat.", daily:80, line:"My cousin said I don't have to do tear-off.", backstory:"Former employer made you train him. He trained you in patience."}
+];
+
+let remaining = [];
+let hired = [];
+let showing = null;
+let currentCardEl = null;
+let dragStartX = 0;
+let dragX = 0;
+let dragging = false;
+
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function vary(c) {
+  const v = JSON.parse(JSON.stringify(c));
+  v.wage = Math.round(c.wage * (0.96 + Math.random() * 0.08));
+  if (c.isRookie) {
+    v.squares = Math.floor(Math.random() * 3500);
+    v.drinkVal = Math.floor(Math.random() * 3); v.drinkKind = "Near Misses";
+    v.rel = 3 + Math.floor(Math.random() * 6);
+    v.seam = 2 + Math.floor(Math.random() * 7);
+    v.speed = 4 + Math.floor(Math.random() * 6);
+    v.drama = 1 + Math.floor(Math.random() * 4);
+    v.daily = 25 + Math.floor(Math.random() * 90); // half a square to ~1 square
+  } else {
+    v.rel = Math.max(1, Math.min(10, c.rel + Math.floor(Math.random()*3) - 1));
+    v.seam = Math.max(1, Math.min(10, c.seam + Math.floor(Math.random()*3) - 1));
+    v.speed = Math.max(1, Math.min(10, c.speed + Math.floor(Math.random()*3) - 1));
+    v.drama = Math.max(1, Math.min(10, c.drama + Math.floor(Math.random()*3) - 1));
+    v.daily = Math.round(c.daily * (0.92 + Math.random() * 0.16));
+  }
+  return v;
+}
+
+function init() {
+  remaining = CORE.map(vary);
+  shuffle(remaining);
+  hired = [];
+  showing = null;
+  updateHUD();
+  showNext();
+}
+
+function updateHUD() {
+  const n = hired.length;
+  const pay = hired.reduce((s, c) => s + c.wage, 0);
+  document.getElementById("hud-crew").textContent = n + "/8";
+  const payEl = document.getElementById("hud-pay");
+  payEl.textContent = "$" + pay + " / $" + BUDGET;
+  payEl.className = "value " + (pay > BUDGET ? "bad" : pay > BUDGET * 0.92 ? "warn" : "good");
+
+  if (n === 0) {
+    ["squares","rel","drama","seam"].forEach(id => {
+      document.getElementById("hud-" + id).textContent = "—";
+      document.getElementById("hud-" + id).className = "value";
+    });
+    return;
+  }
+
+  const has = id => hired.some(c => c.id === id);
+  let dramaMod = 0, relMod = 0;
+  if (has("bigmike") && has("tony")) dramaMod -= 2;
+  if (has("carl") && has("pete")) dramaMod += 3;
+  if (has("ray") && has("newguy")) relMod += 1;
+  if (has("eddie") && has("juan")) relMod += 1;
+  if (has("legend") && has("bigmike")) dramaMod += 2;
+
+  const avgRel = hired.reduce((s,c)=>s+c.rel,0)/n + relMod;
+  const avgDrama = hired.reduce((s,c)=>s+c.drama,0)/n + dramaMod;
+  const avgSeam = hired.reduce((s,c)=>s+c.seam,0)/n;
+  const proj = hired.reduce((s,c)=>s+c.daily,0);
+
+  document.getElementById("hud-squares").textContent = Math.round(proj);
+  const relEl = document.getElementById("hud-rel");
+  relEl.textContent = Math.round(avgRel * 10) + "%";
+  relEl.className = "value " + (avgRel >= 8 ? "good" : avgRel >= 6 ? "warn" : "bad");
+  const dramaEl = document.getElementById("hud-drama");
+  dramaEl.textContent = (Math.round(avgDrama * 10)/10).toFixed(1);
+  dramaEl.className = "value " + (avgDrama <= 3 ? "good" : avgDrama <= 6 ? "warn" : "bad");
+  const seamEl = document.getElementById("hud-seam");
+  seamEl.textContent = (Math.round(avgSeam * 10)/10).toFixed(1);
+  seamEl.className = "value " + (avgSeam >= 8 ? "good" : avgSeam >= 6 ? "warn" : "bad");
+}
+
+function showNext() {
+  if (hired.length >= 8) {
+    document.getElementById("card-container").innerHTML = '<div style="text-align:center;padding:60px 20px;font-size:1.1rem;">Crew locked.<br>5am parking lot tomorrow.</div>';
+    document.getElementById("controls").style.display = "none";
+    document.getElementById("start-area").style.display = "block";
+    return;
+  }
+  if (remaining.length === 0) {
+    document.getElementById("card-container").innerHTML = '<div style="text-align:center;padding:60px 20px;color:#f44336;">Not enough bodies left.<br>Job is dead.</div>';
+    document.getElementById("controls").style.display = "none";
+    return;
+  }
+  showing = remaining.shift();
+  renderCard(showing);
+  document.getElementById("controls").style.display = "flex";
+  document.getElementById("start-area").style.display = "none";
+}
+
+function renderCard(c) {
+  const container = document.getElementById("card-container");
+  container.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card";
+  const emoji = AVATARS[c.id] || "👷";
+  const bg = COLORS[c.id] || "#555";
+  const portrait = PORTRAITS[c.id];
+  card.innerHTML = `
+    <div class="avatar" style="background:${bg}22; color:${bg}">${portrait ? `<img src="${portrait}" alt="${c.name}" style="width:100%;height:100%;object-fit:cover;object-position:top;">` : emoji}</div>
+    <div class="card-body">
+      <div class="card-name">${c.name} <span class="wage">$${c.wage}</span></div>
+      <div class="card-meta">${c.age} — ${c.pos}</div>
+      <div class="stats">
+        <b>Production:</b> ${c.daily} sq ft/day · ${c.squares.toLocaleString()} career squares laid<br>
+        <b>Seam ${c.seam}/10</b> ${c.seam>=9?"(elite, no leaks)":c.seam>=7?"(solid)":c.seam>=6?"(watch him)":"(leak risk)"} · <b>Speed ${c.speed}/10</b><br>
+        <b>Shows up:</b> ${c.rel}/10 ${c.rel>=9?"(bank on him)":c.rel>=7?"(usually)":"(coin flip)"} · <b>Drama ${c.drama}/10</b><br>
+        <b>${c.drinkKind}:</b> ${c.drinkVal.toLocaleString()} career · <b>Child support:</b> ${c.child}<br>
+        <b>Tools:</b> ${c.tools} · <b>License:</b> ${c.license}
+      </div>
+      <div class="ability"><strong>Ability:</strong> ${c.ability}</div>
+      <div class="weakness"><strong>Weakness:</strong> ${c.weakness}</div>
+      <div class="line" style="margin-top:6px;font-style:italic;color:#555;font-size:0.8rem;">"${c.line || ""}"</div>
+      <div class="backstory" style="margin-top:4px;font-size:0.72rem;color:#666;line-height:1.3;">${c.backstory || ""}</div>
+    </div>`;
+  container.appendChild(card);
+  currentCardEl = card;
+  setupDrag(card);
+}
+
+function hireCard() {
+  if (!showing || hired.length >= 8) return;
+  hired.push(showing);
+  showing = null;
+  updateHUD();
+  animateSwipe(true);
+  setTimeout(showNext, 280);
+}
+
+function passCard() {
+  if (!showing) return;
+  showing = null;
+  animateSwipe(false);
+  setTimeout(showNext, 280);
+}
+
+function animateSwipe(right) {
+  if (currentCardEl) {
+    currentCardEl.classList.add(right ? "swipe-right" : "swipe-left");
+  }
+}
+
+function setupDrag(card) {
+  const onStart = (x) => {
+    dragStartX = x;
+    dragging = true;
+    card.classList.add("dragging");
+  };
+  const onMove = (x) => {
+    if (!dragging) return;
+    dragX = x - dragStartX;
+    card.style.transform = `translateX(${dragX}px) rotate(${dragX / 18}deg)`;
+  };
+  const onEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    card.classList.remove("dragging");
+    if (Math.abs(dragX) > 90) {
+      if (dragX > 0) hireCard(); else passCard();
+    } else {
+      card.style.transform = "";
+    }
+    dragX = 0;
+  };
+
+  card.addEventListener("touchstart", e => onStart(e.touches[0].clientX), {passive:true});
+  card.addEventListener("touchmove", e => onMove(e.touches[0].clientX), {passive:true});
+  card.addEventListener("touchend", onEnd);
+
+  card.addEventListener("mousedown", e => {
+    e.preventDefault();
+    onStart(e.clientX);
+  });
+  window.addEventListener("mousemove", e => {
+    if (dragging) onMove(e.clientX);
+  });
+  window.addEventListener("mouseup", onEnd);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") hireCard();
+  if (e.key === "ArrowLeft") passCard();
+});
+
+function runJob() {
+  if (hired.length !== 8) return;
+  const log = [];
+  let total = 0;
+  let leaks = 0;
+  let noShows = 0;
+  const pay = hired.reduce((s, c) => s + c.wage, 0);
+  const over = pay > BUDGET;
+
+  const has = id => hired.some(c => c.id === id);
+  let dramaMod = 0, relMod = 0;
+  if (has("bigmike") && has("tony")) { dramaMod -= 2; log.push("Mike + Tony: drama down."); }
+  if (has("carl") && has("pete")) { dramaMod += 3; log.push("Carl + Pete: Monday disaster."); }
+  if (has("ray") && has("newguy")) { relMod += 1; log.push("Ray + New Guy: rookie levels up."); }
+  if (has("eddie") && has("juan")) { relMod += 1; log.push("Eddie + Juan: reliability core."); }
+  if (has("legend") && has("bigmike")) { dramaMod += 2; log.push("Legend + Mike: ego clash."); }
+  if (has("vince") && (has("bigmike")||has("legend"))) { dramaMod += 2; log.push("Vince + a real boss: ego clash."); }
+  if (has("sal") && has("carl")) log.push("Sal + Carl: Sal fixes Carl's leaks.");
+  if (has("willie") && has("newguy")) { relMod += 1; log.push("Willie + New Guy: rookie levels up."); }
+  if (has("chip")) log.push("Chip hired. LinkedIn is proud. The roof is not.");
+  if (has("boss")) log.push("Your Former Boss is on the crew. He brought a clipboard to a roof.");
+  if (has("safety")) log.push("Safety Steve: 3 toolbox talks before coffee. Nobody fell. Nobody moved.");
+  if (has("estimator")) log.push("The Estimator counted the squares again. Still wrong.");
+  if (has("cousin")) log.push("Boss's Cousin texted the family group chat. Drama incoming.");
+
+  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  for (let d = 0; d < DAYS; d++) {
+    log.push("--- " + days[d] + " ---");
+    let dayOut = 0;
+    let present = 0;
+    hired.forEach(c => {
+      let rel = c.rel + relMod;
+      if (d === 0 && ((c.drinkVal > 9000 && c.drinkKind !== "None" && c.drinkKind !== "Quit") || c.id === "pete")) rel -= 2;
+      if (c.id === "danny" && !(has("eddie")||has("bigmike")||has("oscar"))) { if (Math.random() < 0.5) rel -= 3; } // ride solved = Danny value unlocked
+      const chance = Math.max(0.45, Math.min(0.98, 0.35 + rel / 15)); // rel 10=~98%, rel 7=~82%, rel 4=~62%
+      if (Math.random() > chance) {
+        noShows++;
+        log.push(c.name + " no-show.");
+        return;
+      }
+      present++;
+      let out = c.daily;
+      if (c.id === "bigmike" && Math.random() < 0.35) out *= 0.85;
+      if (c.seam < 6 && Math.random() < 0.35) {
+        leaks++;
+        log.push("Leak on " + c.name + "'s section.");
+        out *= 0.7;
+      } else if (c.seam >= 9 && Math.random() < 0.25) {
+        log.push(c.name + " saves the detail.");
+        out *= 1.12;
+      }
+      if ((c.drama + dramaMod) > 6 && Math.random() < 0.3) {
+        const ev = ["Baby mama in parking lot.", "Truck won't start.", "Argument over tools.", "Someone lost the torch.", "Foreman mediating."];
+        log.push(ev[Math.floor(Math.random()*ev.length)] + " (" + c.name + ")");
+        out *= 0.8;
+      }
+      dayOut += out;
+    });
+    total += Math.round(dayOut);
+    log.push("Output: " + Math.round(dayOut) + " sq ft. Present: " + present + "/8");
+  }
+
+  const done = total >= JOB_SQUARES;
+  const clean = leaks <= 2;
+  const showedUp = noShows <= 5;
+
+  let grade = "F";
+  let msg = "";
+  let win = false;
+  if (done && clean && showedUp && !over) {
+    grade = "A"; win = true;
+    msg = "Let's go make some money today. Clean, on time, under budget.";
+  } else if (done && leaks <= 3) {
+    grade = "B"; win = true;
+    msg = "Job finished. A couple leaks patched. Still green. You win.";
+  } else if (done) {
+    grade = "C";
+    msg = "Roof is on. Budget or quality took damage.";
+  } else if (total >= JOB_SQUARES * 0.75) {
+    grade = "D";
+    msg = "Close, but the crew didn't quite get there.";
+  } else {
+    grade = "F";
+    msg = "Crew didn't show or the roof leaked out. Job is dead.";
+  }
+  if (over) msg += " Payroll over budget.";
+  if (leaks > 2) msg += " Too many leaks.";
+  if (noShows > 4) msg += " Too many no-shows.";
+
+  document.getElementById("grade").textContent = grade;
+  document.getElementById("result-title").textContent = win ? "JOB WON" : "JOB LOST";
+  const val = c => (c.rel*c.seam*c.speed)/c.wage;
+  const sorted=[...hired].sort((a,b)=>val(b)-val(a));
+  msg += " MVP: "+sorted[0].name+" (value "+val(sorted[0]).toFixed(2)+"). Biggest trap: "+sorted[sorted.length-1].name+" ("+val(sorted[sorted.length-1]).toFixed(2)+").";
+  document.getElementById("result-msg").textContent = msg;
+  document.getElementById("end-stats").innerHTML =
+    "<div><span class='label'>Roof done</span><span class='value'>" + total.toLocaleString() + " / " + JOB_SQUARES.toLocaleString() + " sq ft</span></div>" +
+    "<div><span class='label'>Payroll / day</span><span class='value " + (over?"bad":"good") + "'>$" + pay.toLocaleString() + " / $" + BUDGET.toLocaleString() + "</span></div>" +
+    "<div><span class='label'>Leaks</span><span class='value " + (leaks<=2?"good":leaks<=3?"warn":"bad") + "'>" + leaks + "</span></div>" +
+    "<div><span class='label'>No-shows (5 days)</span><span class='value " + (noShows<=5?"good":"bad") + "'>" + noShows + "</span></div>";
+  document.getElementById("log").innerHTML = log.map(l => l.startsWith("---") ? "<div class='day'>" + l.replace(/-/g,"").trim() + "</div>" : "<div>" + l + "</div>").join("");
+  document.getElementById("log").scrollTop = 0;
+  document.getElementById("overlay").style.display = "flex";
+}
+
+function replay() {
+  document.getElementById("overlay").style.display = "none";
+  init();
+}
+
+init();
+</script>
+</body>
+</html>
